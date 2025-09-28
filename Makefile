@@ -40,9 +40,9 @@ RM			= rm -rf
 
 LIBFT		= ./libft
 
-MINILIB		= ./includes/minilibx-linux/
+# MINILIB		= ./includes/minilibx-linux/
 # to be changed, depending on the availability of the library in /usr/include
-# MINILIB		= /usr/include/minilibx-linux/
+MINILIB		= /usr/include/minilibx-linux/
 
 UTILS_DIR	= utils
 
