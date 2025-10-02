@@ -30,38 +30,51 @@ RESET        = \\033[0m
 # ──────────────────────────────────────────────────────────────────────────────
 
 CC			= cc
-CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes
-LIB_FLAGS	= -lXext -lX11 -L$(MINILIB) -lmlx_Linux -L$(LIBFT) -lft
+CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
+LIB_FLAGS	= -lXext -lX11 -L$(MINILIB) -lmlx_Linux -L$(LIBFT) -lft -lm
 RM			= rm -rf
 
 # ──────────────────────────────────────────────────────────────────────────────
 # DIRECTORIES
 # ──────────────────────────────────────────────────────────────────────────────
 
-LIBFT		= ./libft
+LIBFT			= ./libft
 
-# MINILIB		= ./includes/minilibx-linux/
-# to be changed, depending on the availability of the library in /usr/include
-MINILIB		= /usr/include/minilibx-linux/
+MINILIB			= /usr/include/minilibx-linux/
 
-UTILS_DIR	= utils
+MATH_DIR		= math
 
-OBJ_DIR		= obj
+PARSING_DIR		= parsing
+
+RAYTRACER_DIR	= raytracer
+
+UTILS_DIR		= utils
+
+OBJ_DIR			= obj
 
 # ──────────────────────────────────────────────────────────────────────────────
 # FILE LISTS
 # ──────────────────────────────────────────────────────────────────────────────
 
-NAME		= minirt
+NAME			= minirt
 
-INC_SRCS	= minirt.h
+INC_SRCS		= minirt.h
 
-UTILS_SRCS	= utils.c
+MATH_SRCS		= vector_operations.c vector_color_operations.c
 
-SRCS		= main.c \
-			$(addprefix $(UTILS_DIR)/, $(UTILS_SRCS))
+PARSING_SRCS	= parser.c
 
-OBJECTS		= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
+RAYTRACER_SRCS	= placeholder.c
+
+UTILS_SRCS		= test_print_functions.c
+
+SRCS			= main.c \
+				$(addprefix $(MATH_DIR)/, $(MATH_SRCS)) \
+				$(addprefix $(PARSING_DIR)/, $(PARSING_SRCS)) \
+				$(addprefix $(RAYTRACER_DIR)/, $(RAYTRACER_SRCS)) \
+				$(addprefix $(UTILS_DIR)/, $(UTILS_SRCS))
+
+OBJECTS			= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 # ──────────────────────────────────────────────────────────────────────────────
 # TARGETS
