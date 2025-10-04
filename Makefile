@@ -58,13 +58,11 @@ OBJ_DIR			= obj
 
 NAME			= minirt
 
-INC_SRCS		= minirt.h
-
-MATH_SRCS		= vector_operations.c vector_color_operations.c
+MATH_SRCS		= vec_ops1.c vec_ops2.c color_ops.c
 
 PARSING_SRCS	= parser.c
 
-RAYTRACER_SRCS	= placeholder.c
+RAYTRACER_SRCS	= camera.c rays.c
 
 UTILS_SRCS		= test_print_functions.c
 

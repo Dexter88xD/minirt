@@ -5,102 +5,203 @@
 # include "mlx.h"
 # include <X11/keysym.h>
 # include <math.h>
+# include <stdbool.h>
 # include <stdio.h>
 # include <unistd.h>
 
 /****************TESTING****************/
 
-void			test_math_utils(void);
+void				test_math_utils(void);
+void				test_init_scene(void);
+void				test_ray_generation(void);
 
-/****************TESTING****************/
+/****************STURCTS****************/
 
-/****************************************************************/
-
-/****************PARSING****************/
-
-int				check_rt(char *str);
-
-/****************STURCTCS****************/
+typedef enum e_obj_type
+{
+	SPHERE,
+	PLANE,
+	CYLINDER
+}					t_obj_type;
 
 typedef struct s_vec3
 {
-	double		x;
-	double		y;
-	double		z;
-}				t_vec3;
+	double			x;
+	double			y;
+	double			z;
+}					t_vec3;
 
 typedef struct s_color
 {
-	double		r;
-	double		g;
-	double		b;
-}				t_color;
+	double			r;
+	double			g;
+	double			b;
+}					t_color;
 
 typedef struct s_ray
 {
-	t_vec3		orig;
-	t_vec3		dir;
-}				t_ray;
+	t_vec3			orig;
+	t_vec3			dir;
+}					t_ray;
+
+// u: right
+// v: up
+// w: forward
+typedef struct s_basis
+{
+	t_vec3			u;
+	t_vec3			v;
+	t_vec3			w;
+}					t_basis;
 
 typedef struct s_camera
 {
-	t_vec3		pos;
-	t_vec3		dir;
-	double		fov;
-}				t_camera;
+	t_vec3			pos;
+	t_vec3			dir;
+	double			fov;
+	t_basis			basis;
+}					t_camera;
+
+typedef struct s_hit
+{
+	double			t;
+	t_vec3			normal;
+	t_color			color;
+	int				type;
+}					t_hit;
+
+// width: image width in pixels
+// height: image height in pixels
+// aspect: aspect ratio = width / height
+// scale: tan(fov/2), precomputed for speed
+typedef struct s_view
+{
+	int				width;
+	int				height;
+	double			aspect;
+	double			scale;
+}					t_view;
 
 typedef struct s_light
 {
-	t_vec3		pos;
-	double		ratio;
-	t_color		color;
-}				t_light;
+	t_vec3			pos;
+	double			ratio;
+	t_color			color;
+}					t_light;
 
 typedef struct s_sphere
 {
-	t_vec3		center;
-	double		radius;
-	t_color		color;
-}				t_sphere;
+	t_vec3			center;
+	double			radius;
+	t_color			color;
+}					t_sphere;
 
 typedef struct s_plane
 {
-	t_vec3		point;
-	t_vec3		normal;
-	t_vec3		color;
-}				t_plane;
+	t_vec3			point;
+	t_vec3			normal;
+	t_color			color;
+}					t_plane;
 
 typedef struct s_cylinder
 {
-	t_vec3		pos;
-	t_vec3		axis;
-	double		radius;
-	double		height;
-	t_color		color;
-}				t_cylinder;
+	t_vec3			pos;
+	t_vec3			axis;
+	double			radius;
+	double			height;
+	t_color			color;
+}					t_cylinder;
+
+typedef struct s_object
+{
+	t_obj_type		type;
+	void			*data;
+	struct s_object	*next;
+}					t_object;
 
 typedef struct s_scene
 {
-	t_camera	camera;
-	t_light		*lights;
-	void		*objects;
-	t_color		ambient;
-}				t_scene;
+	t_camera		camera;
+	t_light			*lights;
+	t_object		*objects;
+	t_color			ambient;
+}					t_scene;
+
+// MLX image pointer
+// image pixel data
+// bits per pixel
+// number of bytes per row
+// endianess
+typedef struct s_img
+{
+	void			*mlx_img;
+	char			*addr;
+	int				bpp;
+	int				line_len;
+	int				endian;
+	int				width;
+	int				height;
+}					t_img;
+
+/****************PARSING****************/
+
+int					check_rt(char *str);
+
+t_scene				*parse_scene(char *filename);
+
+void				parse_camera(char **tokens, t_scene *scene);
+void				parse_light(char **tokens, t_scene *scene);
+void				parse_sphere(char **tokens, t_scene *scene);
+void				parse_plane(char **tokens, t_scene *scene);
+void				parse_cylinder(char **tokens, t_scene *scene);
 
 /****************MATH_LIBRARY****************/
 
-t_vec3			vec_add(t_vec3 a, t_vec3 b);
-t_vec3			vec_sub(t_vec3 a, t_vec3 b);
-t_vec3			vec_scale(t_vec3 v, double s);
-double			vec_dot(t_vec3 a, t_vec3 b);
-t_vec3			vec_cross(t_vec3 a, t_vec3 b);
-double			vec_len(t_vec3 v);
-t_vec3			vec_norm(t_vec3 v);
+t_vec3				vec_add(t_vec3 a, t_vec3 b);
+t_vec3				vec_sub(t_vec3 a, t_vec3 b);
+t_vec3				vec_scale(t_vec3 v, double s);
+double				vec_dot(t_vec3 a, t_vec3 b);
+t_vec3				vec_cross(t_vec3 a, t_vec3 b);
+double				vec_len(t_vec3 v);
+t_vec3				vec_norm(t_vec3 v);
 
-t_color			color_add(t_color a, t_color b);
-t_color			color_scale(t_color c, double s);
-t_color			color_clamp(t_color c);
+t_color				color_add(t_color a, t_color b);
+t_color				color_scale(t_color c, double s);
+t_color				color_clamp(t_color c);
 
 /****************CAMERA & RAYS****************/
+
+void				init_scene(t_scene *scene, t_view *view);
+void				set_camera_basis(t_camera *camera);
+
+t_ray				ray_from_camera(int x, int y, t_scene *scene, t_view *view);
+
+t_vec3				pixel_to_ndc(int px, int py, t_view *view);
+t_vec3				ndc_to_camera(t_vec3 ndc, t_camera *cam);
+t_vec3				get_ray_dir(t_camera *cam, int px, int py, t_view *view);
+
+/****************INTERSECTIONS****************/
+
+bool				hit_sphere(t_ray ray, t_sphere *s, t_hit *rec);
+bool				hit_plane(t_ray ray, t_plane *p, t_hit *rec);
+bool				hit_cylinder(t_ray ray, t_cylinder *c, t_hit *rec);
+
+bool				hit_object(t_ray ray, t_object *obj, t_hit *rec);
+bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
+
+/****************LIGHTING****************/
+
+t_color				shade(t_scene *sc, t_vec3 p, t_vec3 n, t_color col);
+bool				shadowed(t_scene *sc, t_vec3 p, t_light *l);
+
+/****************RENDERING****************/
+
+void				render_scene(t_scene *scene, t_img *img);
+void				put_pixel(t_img *img, int x, int y, t_color color);
+
+/****************CLEAN-UP & ERRORS****************/
+
+void				free_scene(t_scene *scene);
+int					exit_program(t_scene *scene);
 
 #endif

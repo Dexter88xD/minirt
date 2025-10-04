@@ -12,6 +12,13 @@ int	main(int argc, char **argv)
 	if (fd == -1 || !check_rt(file_path))
 		return (ft_printf("Error\nFile not found or not .rt file\n"), -1);
 	close(fd);
+	printf("testing math operations:\n");
 	test_math_utils();
+	printf("\n*******************************************************\n\n");
+	printf("testing init scence and camera operations:\n\n");
+	test_init_scene();
+	printf("\n*******************************************************\n\n");
+	printf("testing outputing rays:\n\n");
+	test_ray_generation();
 	return (0);
 }
