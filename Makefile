@@ -62,9 +62,9 @@ MATH_SRCS		= vec_ops1.c vec_ops2.c color_ops.c
 
 PARSING_SRCS	= parser.c
 
-RAYTRACER_SRCS	= camera.c rays.c intersect_sphere.c
+RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c render.c
 
-UTILS_SRCS		= test_print_functions.c
+UTILS_SRCS		= mlx_management.c
 
 SRCS			= main.c \
 				$(addprefix $(MATH_DIR)/, $(MATH_SRCS)) \

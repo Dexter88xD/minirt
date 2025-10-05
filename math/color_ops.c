@@ -29,3 +29,17 @@ t_color	color_clamp(t_color c)
 	result.b = fmax(0.0, fmin(1.0, c.b));
 	return (result);
 }
+
+int	color_to_int(t_color c)
+{
+	t_color	clamped;
+	int		r;
+	int		g;
+	int		b;
+
+	clamped = color_clamp(c);
+	r = (int)(clamped.r * 255.999);
+	g = (int)(clamped.g * 255.999);
+	b = (int)(clamped.b * 255.999);
+	return ((r << 16) | (g << 8) | b);
+}

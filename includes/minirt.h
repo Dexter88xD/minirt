@@ -128,21 +128,21 @@ typedef struct s_scene
 	t_color			ambient;
 }					t_scene;
 
-// MLX image pointer
-// image pixel data
-// bits per pixel
-// number of bytes per row
-// endianess
 typedef struct s_img
 {
-	void			*mlx_img;
+	void			*ptr;
 	char			*addr;
 	int				bpp;
-	int				line_len;
-	int				endian;
-	int				width;
-	int				height;
+	int				l_len;
+	int				endn;
 }					t_img;
+
+typedef struct s_mlx
+{
+	void			*mlx;
+	void			*win;
+	t_img			*img;
+}					t_mlx;
 
 /****************PARSING****************/
 
@@ -169,6 +169,8 @@ t_vec3				vec_norm(t_vec3 v);
 t_color				color_add(t_color a, t_color b);
 t_color				color_scale(t_color c, double s);
 t_color				color_clamp(t_color c);
+
+int					color_to_int(t_color c);
 
 /****************CAMERA & RAYS****************/
 
@@ -197,8 +199,14 @@ bool				shadowed(t_scene *sc, t_vec3 p, t_light *l);
 
 /****************RENDERING****************/
 
-void				render_scene(t_scene *scene, t_img *img);
+void				render_scene(t_scene *scene, t_img *img, t_view *view);
 void				put_pixel(t_img *img, int x, int y, t_color color);
+void				my_mlx_pixel_put(t_img *data, int x, int y, int color);
+
+/****************INITIALISATION AND WINDOW MANAGEMENT****************/
+
+t_mlx				*mlx_setup(int width, int height, const char *title);
+void				mlx_display(t_mlx *mlx);
 
 /****************CLEAN-UP & ERRORS****************/
 
