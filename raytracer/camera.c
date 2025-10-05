@@ -17,7 +17,7 @@ void	set_camera_basis(t_camera *camera)
 	double	check;
 
 	d = vec_norm(camera->dir);
-	camera->basis.w = vec_scale(d, -1);
+	camera->basis.w = d;
 	up.x = 0;
 	up.y = 1;
 	up.z = 0;

@@ -65,6 +65,7 @@ typedef struct s_camera
 typedef struct s_hit
 {
 	double			t;
+	t_vec3			point;
 	t_vec3			normal;
 	t_color			color;
 	int				type;
