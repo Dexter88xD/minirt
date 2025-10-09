@@ -1,5 +1,25 @@
 #include "minirt.h"
 
+int	handle_close(t_mlx *mlx)
+{
+	if (!mlx)
+		return (0);
+	if (mlx->img && mlx->img->ptr)
+		mlx_destroy_image(mlx->mlx, mlx->img->ptr);
+	if (mlx->win)
+		mlx_destroy_window(mlx->mlx, mlx->win);
+	free(mlx->img);
+	free(mlx);
+	exit(0);
+}
+
+int	handle_key(int keycode, t_mlx *mlx)
+{
+	if (keycode == KEY_ESC)
+		handle_close(mlx);
+	return (0);
+}
+
 t_mlx	*mlx_setup(int width, int height, const char *title)
 {
 	t_mlx	*mlx;
@@ -22,6 +42,8 @@ t_mlx	*mlx_setup(int width, int height, const char *title)
 		return (free(img), free(mlx), NULL);
 	img->addr = mlx_get_data_addr(img->ptr, &img->bpp, &img->l_len, &img->endn);
 	mlx->img = img;
+	mlx_hook(mlx->win, EVENT_DESTROY_NOTIFY, 0, handle_close, mlx);
+	mlx_hook(mlx->win, EVENT_KEY_PRESS, 1L << 0, handle_key, mlx);
 	return (mlx);
 }
 

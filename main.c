@@ -1,8 +1,5 @@
 #include "minirt.h"
 
-#define WIDTH 1200
-#define HEIGHT 900
-
 int	main(int argc, char **argv)
 {
 	int				fd;
@@ -56,6 +53,17 @@ int	main(int argc, char **argv)
 	obj4.type = SPHERE;
 	obj4.data = &sphere4;
 	obj4.next = NULL;
+	scene.ambient.color.r = 1;
+	scene.ambient.color.g = 1;
+	scene.ambient.color.b = 1;
+	scene.ambient.ratio = 0.2;
+	scene.lights.pos.x = 5;
+	scene.lights.pos.y = 25;
+	scene.lights.pos.z = 60;
+	scene.lights.ratio = 0.9;
+	scene.lights.color.r = 1;
+	scene.lights.color.g = 1;
+	scene.lights.color.b = 1;
 	scene.camera = cam;
 	scene.objects = &obj1;
 	init_scene(&scene, &view);

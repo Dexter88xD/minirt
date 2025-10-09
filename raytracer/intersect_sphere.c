@@ -1,24 +1,12 @@
 #include "minirt.h"
 
-bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
+static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 {
-	t_vec3	oc;
-	double	a;
-	double	b;
-	double	c;
-	double	delta;
 	double	t1;
 	double	t2;
 
-	oc = vec_sub(ray.orig, sphere->center);
-	a = vec_dot(ray.dir, ray.dir);
-	b = 2 * vec_dot(ray.dir, oc);
-	c = vec_dot(oc, oc) - (sphere->radius * sphere->radius);
-	delta = (b * b) - 4 * a * c;
-	if (delta < 0)
-		return (false);
-	t1 = (-b - sqrt(delta)) / (2 * a);
-	t2 = (-b + sqrt(delta)) / (2 * a);
+	t1 = (-q->b - sqrt(q->delta)) / (2 * q->a);
+	t2 = (-q->b + sqrt(q->delta)) / (2 * q->a);
 	if (t1 < 0 && t2 < 0)
 		return (false);
 	else if (t1 - t2 < 0)
@@ -38,4 +26,19 @@ bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
 		rec->type = SPHERE;
 	}
 	return (true);
+}
+
+bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
+{
+	t_vec3	oc;
+	t_quad	q;
+
+	oc = vec_sub(ray.orig, sphere->center);
+	q.a = vec_dot(ray.dir, ray.dir);
+	q.b = 2.0 * vec_dot(ray.dir, oc);
+	q.c = vec_dot(oc, oc) - sphere->radius * sphere->radius;
+	q.delta = q.b * q.b - 4.0 * q.a * q.c;
+	if (q.delta < 0)
+		return (false);
+	return (fill_hit(ray, sphere, rec, &q));
 }

@@ -3,7 +3,6 @@
 
 # include "libft.h"
 # include "mlx.h"
-# include <X11/keysym.h>
 # include <math.h>
 # include <stdbool.h>
 # include <stdio.h>
@@ -15,7 +14,16 @@ void				test_math_utils(void);
 void				test_init_scene(void);
 void				test_ray_generation(void);
 
-/****************STURCTS****************/
+/****************MACROS****************/
+
+# define WIDTH 1440
+# define HEIGHT 900
+
+# define KEY_ESC 65307
+# define EVENT_KEY_PRESS 2
+# define EVENT_DESTROY_NOTIFY 17
+
+/****************ENUMS****************/
 
 typedef enum e_obj_type
 {
@@ -23,6 +31,17 @@ typedef enum e_obj_type
 	PLANE,
 	CYLINDER
 }					t_obj_type;
+
+/****************STURCTS****************/
+
+// coefficients and discriminant for sphere intersection.
+typedef struct s_quad
+{
+	double			a;
+	double			b;
+	double			c;
+	double			delta;
+}					t_quad;
 
 typedef struct s_vec3
 {
@@ -44,9 +63,6 @@ typedef struct s_ray
 	t_vec3			dir;
 }					t_ray;
 
-// u: right
-// v: up
-// w: forward
 typedef struct s_basis
 {
 	t_vec3			u;
@@ -71,10 +87,6 @@ typedef struct s_hit
 	int				type;
 }					t_hit;
 
-// width: image width in pixels
-// height: image height in pixels
-// aspect: aspect ratio = width / height
-// scale: tan(fov/2), precomputed for speed
 typedef struct s_view
 {
 	int				width;
@@ -82,6 +94,12 @@ typedef struct s_view
 	double			aspect;
 	double			scale;
 }					t_view;
+
+typedef struct s_ambiant
+{
+	double			ratio;
+	t_color			color;
+}					t_ambiant;
 
 typedef struct s_light
 {
@@ -123,9 +141,9 @@ typedef struct s_object
 typedef struct s_scene
 {
 	t_camera		camera;
-	t_light			*lights;
+	t_light			lights;
 	t_object		*objects;
-	t_color			ambient;
+	t_ambiant		ambient;
 }					t_scene;
 
 typedef struct s_img
@@ -167,6 +185,7 @@ double				vec_len(t_vec3 v);
 t_vec3				vec_norm(t_vec3 v);
 
 t_color				color_add(t_color a, t_color b);
+t_color				color_mul(t_color a, t_color b);
 t_color				color_scale(t_color c, double s);
 t_color				color_clamp(t_color c);
 
@@ -194,7 +213,7 @@ bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 
 /****************LIGHTING****************/
 
-t_color				shade(t_scene *sc, t_vec3 p, t_vec3 n, t_color col);
+t_color				shade(t_scene *sc, t_hit *rec);
 bool				shadowed(t_scene *sc, t_vec3 p, t_light *l);
 
 /****************RENDERING****************/

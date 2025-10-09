@@ -10,6 +10,16 @@ t_color	color_add(t_color a, t_color b)
 	return (result);
 }
 
+t_color	color_mul(t_color a, t_color b)
+{
+	t_color	result;
+
+	result.r = a.r * b.r;
+	result.g = a.g * b.g;
+	result.b = a.b * b.b;
+	return (result);
+}
+
 t_color	color_scale(t_color c, double s)
 {
 	t_color	result;
