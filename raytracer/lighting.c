@@ -1,11 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   lighting.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/10 15:16:10 by sohamdan          #+#    #+#             */
+/*   Updated: 2025/10/10 15:16:11 by sohamdan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
-t_color	shade(t_scene *sc, t_hit *rec)
+void	shade(t_scene *sc, t_hit *rec)
 {
+	t_vec3	l;
 	t_color	ambient;
 	t_color	diffuse;
-	t_color	result;
-	t_vec3	l;
 	double	lambert;
 
 	ambient = color_mul(sc->ambient.color, rec->color);
@@ -15,8 +26,7 @@ t_color	shade(t_scene *sc, t_hit *rec)
 	diffuse = color_mul(sc->lights.color, rec->color);
 	diffuse = color_scale(diffuse, lambert);
 	diffuse = color_scale(diffuse, sc->lights.ratio);
-	result = color_add(ambient, diffuse);
-	return (result);
+	rec->color = color_add(ambient, diffuse);
 }
 
 bool	shadowed(t_scene *sc, t_vec3 p, t_light *l)

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
+/*   Updated: 2025/10/10 15:32:06 by sohamdan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
 int	main(int argc, char **argv)
@@ -30,17 +42,17 @@ int	main(int argc, char **argv)
 	cam.dir = (t_vec3){0, 0, 1};
 	cam.fov = 70;
 	sphere1.center = (t_vec3){0, 0, 20};
-	sphere1.radius = 4;
 	sphere1.color = (t_color){1.0, 0.0, 0.0};
+	sphere1.radius = 4;
 	sphere2.center = (t_vec3){-8, 0, 25};
-	sphere2.radius = 4;
 	sphere2.color = (t_color){0.0, 1.0, 0.0};
+	sphere2.radius = 4;
 	sphere3.center = (t_vec3){8, 0, 25};
-	sphere3.radius = 4;
 	sphere3.color = (t_color){0.0, 0.0, 1.0};
+	sphere3.radius = 4;
 	sphere4.center = (t_vec3){0, 8, 25};
-	sphere4.radius = 4;
 	sphere4.color = (t_color){1.0, 0.0, 1.0};
+	sphere4.radius = 4;
 	obj1.type = SPHERE;
 	obj1.data = &sphere1;
 	obj1.next = &obj2;

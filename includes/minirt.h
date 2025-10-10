@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minirt.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
+/*   Updated: 2025/10/10 15:16:31 by sohamdan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINIRT_H
 # define MINIRT_H
 
@@ -213,7 +225,7 @@ bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 
 /****************LIGHTING****************/
 
-t_color				shade(t_scene *sc, t_hit *rec);
+void				shade(t_scene *sc, t_hit *rec);
 bool				shadowed(t_scene *sc, t_vec3 p, t_light *l);
 
 /****************RENDERING****************/

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   vec_ops2.c                                         :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/10 15:16:21 by sohamdan          #+#    #+#             */
+/*   Updated: 2025/10/10 15:17:44 by sohamdan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
 // It is also called magnitude
@@ -9,12 +21,12 @@ double	vec_len(t_vec3 v)
 	return (result);
 }
 
-// Check notion for the reason of using 1e-6
 t_vec3	vec_norm(t_vec3 v)
 {
 	t_vec3	result;
 	double	magnitude;
 
+	// Check notion for the reason of using 1e-6
 	magnitude = vec_len(v);
 	if (magnitude <= 1e-6)
 	{

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   render.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/10/10 15:16:00 by sohamdan          #+#    #+#             */
+/*   Updated: 2025/10/10 15:16:01 by sohamdan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "minirt.h"
 
 void	my_mlx_pixel_put(t_img *data, int x, int y, int color)
@@ -33,10 +45,7 @@ void	render_scene(t_scene *scene, t_img *img, t_view *view)
 			ray = ray_from_camera(i, j, scene, view);
 			if (hit_scene(ray, scene, &rec))
 			{
-				rec.point = vec_add(vec_scale(ray.dir, rec.t), ray.orig);
-				rec.color = shade(scene, &rec);
-				rec.normal = vec_norm(vec_sub(rec.point,
-							((t_sphere *)scene->objects->data)->center));
+				shade(scene, &rec);
 				put_pixel(img, i, j, rec.color);
 			}
 			j++;
