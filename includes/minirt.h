@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/10 15:16:31 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/23 22:23:23 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,16 +20,12 @@
 # include <stdio.h>
 # include <unistd.h>
 
-/****************TESTING****************/
-
-void				test_math_utils(void);
-void				test_init_scene(void);
-void				test_ray_generation(void);
-
 /****************MACROS****************/
 
-# define WIDTH 1440
-# define HEIGHT 900
+#define GIMBAL_LOCK_THRESHOLD (1.0 - 1e-6)
+
+# define WIDTH 800
+# define HEIGHT 600
 
 # define KEY_ESC 65307
 # define EVENT_KEY_PRESS 2
@@ -46,7 +42,7 @@ typedef enum e_obj_type
 
 /****************STURCTS****************/
 
-// coefficients and discriminant for sphere intersection.
+// coefficients and discriminant for sphere/cylinder intersection.
 typedef struct s_quad
 {
 	double			a;
@@ -177,9 +173,16 @@ typedef struct s_mlx
 /****************PARSING****************/
 
 int					check_rt(char *str);
+int					ft_num_tokens(char **token);
+int					parse_scene(char *file, t_scene *scene);
+// t_scene				*parse_scene(char *filename);
 
-t_scene				*parse_scene(char *filename);
+t_color				parse_color(char *str);
 
+t_vec3				parse_vec3(char *str);
+
+void				parse_line(char *line, t_scene *scene);
+void				parse_ambient(char **tokens, t_scene *scene);
 void				parse_camera(char **tokens, t_scene *scene);
 void				parse_light(char **tokens, t_scene *scene);
 void				parse_sphere(char **tokens, t_scene *scene);
@@ -190,11 +193,13 @@ void				parse_cylinder(char **tokens, t_scene *scene);
 
 t_vec3				vec_add(t_vec3 a, t_vec3 b);
 t_vec3				vec_sub(t_vec3 a, t_vec3 b);
+t_vec3				vec_mul(t_vec3 a, t_vec3 b);
 t_vec3				vec_scale(t_vec3 v, double s);
 double				vec_dot(t_vec3 a, t_vec3 b);
 t_vec3				vec_cross(t_vec3 a, t_vec3 b);
 double				vec_len(t_vec3 v);
 t_vec3				vec_norm(t_vec3 v);
+t_vec3				vec_negate(t_vec3 v);
 
 t_color				color_add(t_color a, t_color b);
 t_color				color_mul(t_color a, t_color b);
@@ -202,6 +207,7 @@ t_color				color_scale(t_color c, double s);
 t_color				color_clamp(t_color c);
 
 int					color_to_int(t_color c);
+double				ft_atof(char *s);
 
 /****************CAMERA & RAYS****************/
 

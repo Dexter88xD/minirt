@@ -3,26 +3,34 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strndup.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/05/01 11:41:41 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/06/10 13:07:22 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/23 23:38:02 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include <stdio.h>
 
-char	*ft_strndup(const char *s, size_t len)
+char	*ft_strndup(const char *s, size_t n)
 {
-	char	*buffer;
+	char	*result;
+	size_t	i;
 
-	if (s == NULL)
+	if (!s)
 		return (NULL);
-	buffer = (char *)malloc((len + 1) * sizeof(*s));
-	if (buffer == NULL)
+	if (n == 0)
+		n = ft_strlen(s);
+	result = malloc(n + 1);
+	if (!result)
 		return (NULL);
-	buffer = ft_memcpy(buffer, s, len);
-	buffer[len] = '\0';
-	return (buffer);
+	i = 0;
+	while (i < n && s[i])
+	{
+		result[i] = s[i];
+		i++;
+	}
+	result[i] = '\0';
+	return (result);
 }

@@ -6,11 +6,31 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:21 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/10 15:17:44 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/23 16:33:23 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
+
+t_vec3	vec_mul(t_vec3 a, t_vec3 b)
+{
+	t_vec3	result;
+
+	result.x = a.x * b.x;
+	result.y = a.y * b.y;
+	result.z = a.z * b.z;
+	return (result);
+}
+
+t_vec3	vec_negate(t_vec3 v)
+{
+	t_vec3	result;
+
+	result.x = -v.x;
+	result.y = -v.y;
+	result.z = -v.z;
+    return (result);
+}
 
 // It is also called magnitude
 double	vec_len(t_vec3 v)

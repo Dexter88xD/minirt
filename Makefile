@@ -31,7 +31,7 @@ RESET        = \\033[0m
 
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
-LIB_FLAGS	= -lXext -lX11 -L$(MINILIB) -lmlx_Linux -L$(LIBFT) -lft -lm
+LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
 RM			= rm -rf
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -62,10 +62,10 @@ MATH_SRCS		= vec_ops1.c vec_ops2.c color_ops.c
 
 PARSING_SRCS	= parser.c
 
-RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c render.c \
-				  lighting.c
+RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
+				  intersect_cylinder.c intersect_plane.c render.c lighting.c
 
-UTILS_SRCS		= mlx_management.c
+UTILS_SRCS		= mlx_management.c ft_atof.c
 
 SRCS			= main.c \
 				$(addprefix $(MATH_DIR)/, $(MATH_SRCS)) \

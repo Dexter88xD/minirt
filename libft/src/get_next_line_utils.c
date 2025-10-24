@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/12/28 10:01:44 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/08/07 21:20:57 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/23 23:33:43 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,10 @@ char	*ft_custom_strchr(const char *s, int c)
 	while (s[i])
 	{
 		if (s[i] == (unsigned char)c)
-			return ((char *)&s[i + 1]);
+			return ((char *)&s[i]);
 		i++;
 	}
 	if ((unsigned char)c == '\0')
-		return ((char *)&s[i + 1]);
+		return ((char *)&s[i]);
 	return (NULL);
 }

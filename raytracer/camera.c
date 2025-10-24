@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:43 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/10 15:16:44 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/23 19:02:18 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,24 +22,25 @@ void	init_scene(t_scene *scene, t_view *view)
 	set_camera_basis(&scene->camera);
 }
 
+
 void	set_camera_basis(t_camera *camera)
 {
-	t_vec3	d;
+	t_vec3	forward;
 	t_vec3	up;
 	double	check;
 
-	d = vec_norm(camera->dir);
-	camera->basis.w = d;
+	forward = vec_norm(camera->dir);
+	camera->basis.w = forward;
 	up.x = 0;
 	up.y = 1;
 	up.z = 0;
-	check = fabs(vec_dot(d, up));
-	if (check > 0.999)
+	check = fabs(vec_dot(forward, up));
+	if (check > GIMBAL_LOCK_THRESHOLD)
 	{
-		up.x = 1;
+		up.x = 0;
 		up.y = 0;
-		up.z = 0;
+		up.z = 1;
 	}
-	camera->basis.u = vec_cross(up, camera->basis.w);
-	camera->basis.v = vec_cross(camera->basis.w, camera->basis.u);
+	camera->basis.u = vec_norm(vec_cross(camera->basis.w, up));
+	camera->basis.v = vec_norm(vec_cross(camera->basis.u, camera->basis.w));
 }

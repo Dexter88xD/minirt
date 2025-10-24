@@ -6,22 +6,28 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:46 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/10 15:19:45 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/21 10:53:00 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
+static bool fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 {
-	double	t1;
-	double	t2;
+	double t1;
+	double t2;
 
 	t1 = (-q->b - sqrt(q->delta)) / (2 * q->a);
 	t2 = (-q->b + sqrt(q->delta)) / (2 * q->a);
-	if (t1 < 0 && t2 < 0)
-		return (false);
-	else if (t1 - t2 < 0)
+	if (t1 > 0)
+	{
+		rec->t = t1;
+		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
+		rec->normal = vec_norm(vec_sub(rec->point, sphere->center));
+		rec->color = sphere->color;
+		rec->type = SPHERE;
+	}
+	else if (t2 > 0)
 	{
 		rec->t = t2;
 		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t2));
@@ -30,20 +36,14 @@ static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 		rec->type = SPHERE;
 	}
 	else
-	{
-		rec->t = t1;
-		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
-		rec->normal = vec_norm(vec_sub(rec->point, sphere->center));
-		rec->color = sphere->color;
-		rec->type = SPHERE;
-	}
+		return (false);
 	return (true);
 }
 
-bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
+bool hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
 {
-	t_vec3	oc;
-	t_quad	q;
+	t_vec3 oc;
+	t_quad q;
 
 	oc = vec_sub(ray.orig, sphere->center);
 	q.a = vec_dot(ray.dir, ray.dir);
