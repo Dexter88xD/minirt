@@ -6,33 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/23 21:35:10 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/24 23:40:02 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
-
-// Input:
-// Ray origin o
-// Ray direction d
-// Cylinder base centre c
-// Axis direction (normalised) v
-// Radius r
-// Height h
-// Compute m = o - c
-// Compute A, B, C using projections perpendicular to v.
-// Solve quadratic for t1, t2.
-// For each valid t (>0):
-// Compute intersection point P = o + t*d
-// Compute height along axis y = dot(P - c, v)
-// Check if within bounds -h/2 ≤ y ≤ h/2
-// If valid:
-// Compute normal n = normalise((P - c) - v * dot(P - c, v))
-// Store hit info in rec
-// Return true
-// Else:
-// If you implement caps → test intersections with the two disks.
-// Otherwise return false.
 
 static bool fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 {
@@ -46,14 +24,19 @@ static bool fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 		rec->t = t1;
 		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
 		rec->normal = vec_norm(vec_sub(vec_sub(rec->point, c->pos), vec_scale(c->axis, vec_dot(vec_sub(rec->point, c->pos), c->axis))));
+		/* Make normal face against the incoming ray for consistent lighting */
+		if (vec_dot(ray.dir, rec->normal) > 0)
+			rec->normal = vec_negate(rec->normal);
 		rec->color = c->color;
 		rec->type = CYLINDER;
 	}
 	else if (t2 > 0)
 	{
 		rec->t = t2;
-		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
+		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t2));
 		rec->normal = vec_norm(vec_sub(vec_sub(rec->point, c->pos), vec_scale(c->axis, vec_dot(vec_sub(rec->point, c->pos), c->axis))));
+		if (vec_dot(ray.dir, rec->normal) > 0)
+			rec->normal = vec_negate(rec->normal);
 		rec->color = c->color;
 		rec->type = CYLINDER;
 	}

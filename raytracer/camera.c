@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:43 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/23 19:02:18 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/25 00:32:29 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,7 @@ void	set_camera_basis(t_camera *camera)
 	double	check;
 
 	forward = vec_norm(camera->dir);
-	camera->basis.w = forward;
+	camera->basis.w = vec_negate(forward);
 	up.x = 0;
 	up.y = 1;
 	up.z = 0;
@@ -41,6 +41,6 @@ void	set_camera_basis(t_camera *camera)
 		up.y = 0;
 		up.z = 1;
 	}
-	camera->basis.u = vec_norm(vec_cross(camera->basis.w, up));
-	camera->basis.v = vec_norm(vec_cross(camera->basis.u, camera->basis.w));
+	camera->basis.u = vec_norm(vec_cross(up, camera->basis.w));
+	camera->basis.v = vec_norm(vec_cross(camera->basis.w, camera->basis.u));
 }

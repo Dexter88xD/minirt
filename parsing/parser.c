@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/23 23:39:44 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/10/24 23:57:36 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -200,7 +200,7 @@ void parse_sphere(char **tokens, t_scene *scene)
 	}
 	sphere = malloc(sizeof(t_sphere));
 	sphere->center = parse_vec3(tokens[1]);
-	sphere->radius = ft_atof(tokens[2]);
+	sphere->radius = ft_atof(tokens[2]) / 2;
 	sphere->color = parse_color(tokens[3]);
 	object = malloc(sizeof(t_object));
 	object->type = SPHERE;
