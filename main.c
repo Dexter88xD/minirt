@@ -12,17 +12,17 @@
 
 #include "minirt.h"
 
-static void print_color(t_color color)
+static void	print_color(t_color color)
 {
 	printf("Color(R: %.3f, G: %.3f, B: %.3f)", color.r, color.g, color.b);
 }
 
-static void print_vec3(t_vec3 vec)
+static void	print_vec3(t_vec3 vec)
 {
 	printf("Vec3(X: %.3f, Y: %.3f, Z: %.3f)", vec.x, vec.y, vec.z);
 }
 
-static void print_sphere(t_sphere *sphere)
+static void	print_sphere(t_sphere *sphere)
 {
 	printf("  Sphere:\n");
 	printf("    Center: ");
@@ -34,7 +34,7 @@ static void print_sphere(t_sphere *sphere)
 	printf("\n");
 }
 
-static void print_plane(t_plane *plane)
+static void	print_plane(t_plane *plane)
 {
 	printf("  Plane:\n");
 	printf("    Point: ");
@@ -48,7 +48,7 @@ static void print_plane(t_plane *plane)
 	printf("\n");
 }
 
-static void print_cylinder(t_cylinder *cylinder)
+static void	print_cylinder(t_cylinder *cylinder)
 {
 	printf("  Cylinder:\n");
 	printf("    Position: ");
@@ -64,18 +64,16 @@ static void print_cylinder(t_cylinder *cylinder)
 	printf("\n");
 }
 
-static void print_scene_data(t_scene *scene)
+static void	print_scene_data(t_scene *scene)
 {
-	t_object *current;
+	t_object	*current;
 
 	printf("\n========== PARSED SCENE DATA ==========\n\n");
-	
 	printf("AMBIENT LIGHTING:\n");
 	printf("  Ratio: %.3f\n", scene->ambient.ratio);
 	printf("  ");
 	print_color(scene->ambient.color);
 	printf("\n\n");
-	
 	printf("CAMERA:\n");
 	printf("  Position: ");
 	print_vec3(scene->camera.pos);
@@ -84,7 +82,6 @@ static void print_scene_data(t_scene *scene)
 	print_vec3(scene->camera.dir);
 	printf("\n");
 	printf("  FOV: %.3f degrees\n\n", scene->camera.fov);
-	
 	printf("LIGHT:\n");
 	printf("  Position: ");
 	print_vec3(scene->lights.pos);
@@ -93,7 +90,6 @@ static void print_scene_data(t_scene *scene)
 	printf("  ");
 	print_color(scene->lights.color);
 	printf("\n\n");
-	
 	printf("OBJECTS:\n");
 	current = scene->objects;
 	while (current)
@@ -109,50 +105,41 @@ static void print_scene_data(t_scene *scene)
 	printf("\n========================================\n\n");
 }
 
-int main(int argc, char **argv)
+int	main(int argc, char **argv)
 {
-char *file_path;
-    t_scene scene;
-    t_view view;
-    t_mlx *mlx;
+	char	*file_path;
+	t_scene	scene;
+	t_view	view;
+	t_mlx	*mlx;
 
-    if (argc < 2)
-        return (ft_printf("minirt: usage: ./minirt <scene.rt>\n"), -1);
-    
-    file_path = argv[1];
-    
-    // Check if file is valid .rt file
-    if (!check_rt(file_path))
-        return (ft_printf("Error: File not found or not .rt file\n"), -1);
-    else
-        printf("good file!\n");
-    
-    // Initialize scene and view
-    memset(&scene, 0, sizeof(scene)); // <-- ensure fields start at 0/NULL
-    view.width = WIDTH;
-    view.height = HEIGHT;
+	if (argc < 2)
+		return (ft_printf("minirt: usage: ./minirt <scene.rt>\n"), -1);
+	file_path = argv[1];
+	// Check if file is valid .rt file
+	if (!check_rt(file_path))
+		return (ft_printf("Error: File not found or not .rt file\n"), -1);
+	else
+		printf("good file!\n");
+	// Initialize scene and view
+	memset(&scene, 0, sizeof(scene)); // <-- ensure fields start at 0/NULL
+	view.width = WIDTH;
+	view.height = HEIGHT;
 	scene.objects = NULL;
 	scene.ambient.ratio = 0;
-	
 	// Parse the scene from the .rt file
 	if (parse_scene(file_path, &scene))
 		return (ft_printf("Error: Failed to parse scene\n"), -1);
 	else
 		printf("parsing was successful!\n");
-	
 	// Print the parsed scene data for verification
 	print_scene_data(&scene);
-	
 	// Initialize the scene (set up camera basis and rendering parameters)
 	init_scene(&scene, &view);
-	
 	// Initialize MLX and render
 	mlx = mlx_setup(WIDTH, HEIGHT, "MiniRT - Parser Test");
 	if (!mlx)
 		return (ft_printf("Failed to initialize MiniLibX\n"), -1);
-	
 	render_scene(&scene, mlx->img, &view);
 	mlx_display(mlx);
-	
 	return (0);
 }

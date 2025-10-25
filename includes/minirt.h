@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/23 22:23:23 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/25 01:23:06 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@
 
 /****************MACROS****************/
 
-#define GIMBAL_LOCK_THRESHOLD (1.0 - 1e-6)
+# define GIMBAL_LOCK_THRESHOLD 0.999999
 
 # define WIDTH 800
 # define HEIGHT 600

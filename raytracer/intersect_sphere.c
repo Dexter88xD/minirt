@@ -12,10 +12,10 @@
 
 #include "minirt.h"
 
-static bool fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
+static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 {
-	double t1;
-	double t2;
+	double	t1;
+	double	t2;
 
 	t1 = (-q->b - sqrt(q->delta)) / (2 * q->a);
 	t2 = (-q->b + sqrt(q->delta)) / (2 * q->a);
@@ -25,7 +25,7 @@ static bool fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
 		rec->normal = vec_norm(vec_sub(rec->point, sphere->center));
 		/* Ensure the recorded normal faces against the incoming ray for
-		   consistent shading (same convention as plane hits). */
+			consistent shading (same convention as plane hits). */
 		if (vec_dot(ray.dir, rec->normal) > 0)
 			rec->normal = vec_negate(rec->normal);
 		rec->color = sphere->color;
@@ -46,10 +46,10 @@ static bool fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
 	return (true);
 }
 
-bool hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
+bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
 {
-	t_vec3 oc;
-	t_quad q;
+	t_vec3	oc;
+	t_quad	q;
 
 	oc = vec_sub(ray.orig, sphere->center);
 	q.a = vec_dot(ray.dir, ray.dir);

@@ -22,7 +22,6 @@ void	init_scene(t_scene *scene, t_view *view)
 	set_camera_basis(&scene->camera);
 }
 
-
 void	set_camera_basis(t_camera *camera)
 {
 	t_vec3	forward;
