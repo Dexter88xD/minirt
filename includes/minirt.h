@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/25 01:23:06 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/25 17:01:26 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,6 +170,17 @@ typedef struct s_mlx
 	t_img			*img;
 }					t_mlx;
 
+typedef struct s_gc
+{
+	void 			*ptr;
+	struct s_gc_node 	*next;
+}					t_gc;
+
+typedef struct s_gc_node
+{
+	t_gc_node	*head;
+}					t_gc_node;
+
 /****************PARSING****************/
 
 int					check_rt(char *str);
@@ -249,5 +260,9 @@ void				mlx_display(t_mlx *mlx);
 
 void				free_scene(t_scene *scene);
 int					exit_program(t_scene *scene);
+void 				gc_init();
+void 				*ft_malloc(size_t size);
+void 				ft_free(void *ptr);
+void 				ft_free_all();
 
 #endif

@@ -32,6 +32,7 @@ RESET        = \\033[0m
 CC			= cc
 CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
 LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
+#LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 RM			= rm -rf
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -41,6 +42,7 @@ RM			= rm -rf
 LIBFT			= ./libft
 
 MINILIB			= /usr/include/minilibx-linux/
+#MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 
