@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/25 17:01:26 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/10/27 15:02:10 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -173,12 +173,12 @@ typedef struct s_mlx
 typedef struct s_gc
 {
 	void 			*ptr;
-	struct s_gc_node 	*next;
+	struct s_gc 	*next;
 }					t_gc;
 
 typedef struct s_gc_node
 {
-	t_gc_node	*head;
+	t_gc	*head;
 }					t_gc_node;
 
 /****************PARSING****************/
