@@ -65,7 +65,7 @@ PARSING_SRCS	= parser.c
 RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
 				  intersect_cylinder.c intersect_plane.c render.c lighting.c
 
-UTILS_SRCS		= mlx_management.c ft_atof.c
+UTILS_SRCS		= intersect_cylinder_util.c mlx_management.c ft_atof.c test_print.c
 
 SRCS			= main.c \
 				$(addprefix $(MATH_DIR)/, $(MATH_SRCS)) \

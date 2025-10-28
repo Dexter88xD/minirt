@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/25 01:23:06 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:16:13 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -170,12 +170,39 @@ typedef struct s_mlx
 	t_img			*img;
 }					t_mlx;
 
+// coefficients for caps and cylinder calculations
+typedef struct s_caps_info
+{
+	double	denom;
+	t_vec3	c1;
+	t_vec3	c2;
+	t_vec3	po;
+	double	d1;
+	double	d2;
+}			t_caps;
+
+typedef struct s_hit_info
+{
+	double	t[4];
+	t_vec3	p[4];
+	t_vec3	n[4];
+	bool	valid[4];
+}			t_info;
+
+/****************PRINT TEST****************/
+
+void				print_color(t_color color);
+void				print_vec3(t_vec3 vec);
+void				print_sphere(t_sphere *sphere);
+void				print_plane(t_plane *plane);
+void				print_cylinder(t_cylinder *cylinder);
+void				print_scene_data(t_scene *scene);
+
 /****************PARSING****************/
 
 int					check_rt(char *str);
 int					ft_num_tokens(char **token);
 int					parse_scene(char *file, t_scene *scene);
-// t_scene				*parse_scene(char *filename);
 
 t_color				parse_color(char *str);
 
@@ -224,6 +251,11 @@ t_vec3				get_ray_dir(t_camera *cam, int px, int py, t_view *view);
 
 bool				hit_sphere(t_ray ray, t_sphere *s, t_hit *rec);
 bool				hit_plane(t_ray ray, t_plane *p, t_hit *rec);
+
+int					valid_points(t_info *info);
+void				initialise_info(t_quad *q, t_info *info);
+void				valid_height(t_cylinder *c, t_info *f, int i, double y);
+void				caps_helper(t_ray ray, t_cylinder *c, t_info *f, t_caps *p);
 bool				hit_cylinder(t_ray ray, t_cylinder *c, t_hit *rec);
 
 bool				hit_object(t_ray ray, t_object *obj, t_hit *rec);

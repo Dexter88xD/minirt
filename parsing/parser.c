@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/10/25 01:32:00 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:40:42 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -178,7 +178,6 @@ void	parse_camera(char **tokens, t_scene *scene)
 		printf("Invalid FOV");
 		exit(1);
 	}
-	scene->camera.dir = vec_norm(scene->camera.dir);
 }
 
 void	parse_light(char **tokens, t_scene *scene)

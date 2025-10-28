@@ -6,46 +6,73 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/25 01:27:58 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/28 17:39:24 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
+static void	calculate_sides(t_ray ray, t_cylinder *c, t_info *info)
+{
+	double	y;
+
+	if (info->t[0] > 0)
+	{
+		info->p[0] = vec_add(ray.orig, vec_scale(ray.dir, info->t[0]));
+		y = vec_dot(vec_sub(info->p[0], c->pos), c->axis);
+		valid_height(c, info, 0, y);
+	}
+	if (info->t[1] > 0)
+	{
+		info->p[1] = vec_add(ray.orig, vec_scale(ray.dir, info->t[1]));
+		y = vec_dot(vec_sub(info->p[1], c->pos), c->axis);
+		valid_height(c, info, 1, y);
+	}
+}
+
+static void	calculate_caps(t_ray ray, t_cylinder *c, t_info *info)
+{
+	t_caps	caps;
+
+	caps.denom = vec_dot(ray.dir, c->axis);
+	if (fabs(caps.denom) > 1e-6)
+	{
+		caps_helper(ray, c, info, &caps);
+		caps.d1 = vec_len(vec_sub(info->p[2], caps.c1));
+		if (info->t[2] > 0 && caps.d1 * caps.d1 <= c->radius * c->radius)
+		{
+			info->n[2] = c->axis;
+			info->valid[2] = true;
+		}
+		caps.d2 = vec_len(vec_sub(info->p[3], caps.c2));
+		if (info->t[3] > 0 && caps.d2 * caps.d2 <= c->radius * c->radius)
+		{
+			info->n[3] = vec_negate(c->axis);
+			info->valid[3] = true;
+		}
+	}
+}
+
 static bool	fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 {
-	double	t1;
-	double	t2;
+	t_info	info;
+	int		which;
 
-	t1 = (-q->b - sqrt(q->delta)) / (2 * q->a);
-	t2 = (-q->b + sqrt(q->delta)) / (2 * q->a);
-	if (t1 > 0)
-	{
-		rec->t = t1;
-		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t1));
-		rec->normal = vec_norm(vec_sub(vec_sub(rec->point, c->pos),
-					vec_scale(c->axis, vec_dot(vec_sub(rec->point, c->pos),
-							c->axis))));
-		/* Make normal face against the incoming ray for consistent lighting */
-		if (vec_dot(ray.dir, rec->normal) > 0)
-			rec->normal = vec_negate(rec->normal);
-		rec->color = c->color;
-		rec->type = CYLINDER;
-	}
-	else if (t2 > 0)
-	{
-		rec->t = t2;
-		rec->point = vec_add(ray.orig, vec_scale(ray.dir, t2));
-		rec->normal = vec_norm(vec_sub(vec_sub(rec->point, c->pos),
-					vec_scale(c->axis, vec_dot(vec_sub(rec->point, c->pos),
-							c->axis))));
-		if (vec_dot(ray.dir, rec->normal) > 0)
-			rec->normal = vec_negate(rec->normal);
-		rec->color = c->color;
-		rec->type = CYLINDER;
-	}
-	else
+	initialise_info(q, &info);
+	calculate_sides(ray, c, &info);
+	calculate_caps(ray, c, &info);
+	which = valid_points(&info);
+	if (which == -1)
 		return (false);
+	rec->t = info.t[which];
+	rec->point = info.p[which];
+	rec->normal = info.n[which];
+	/* Ensure the recorded normal faces against the incoming ray for
+		consistent shading (same convention as plane hits). */
+	if (vec_dot(ray.dir, rec->normal) > 0)
+		rec->normal = vec_negate(rec->normal);
+	rec->color = c->color;
+	rec->type = CYLINDER;
 	return (true);
 }
 
