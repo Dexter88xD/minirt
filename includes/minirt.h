@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/28 19:16:13 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:27:23 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,6 +189,17 @@ typedef struct s_hit_info
 	bool	valid[4];
 }			t_info;
 
+typedef struct s_gc
+{
+	void 			*ptr;
+	struct s_gc 	*next;
+}					t_gc;
+
+typedef struct s_gc_node
+{
+	t_gc	*head;
+}					t_gc_node;
+
 /****************PRINT TEST****************/
 
 void				print_color(t_color color);
@@ -281,5 +292,9 @@ void				mlx_display(t_mlx *mlx);
 
 void				free_scene(t_scene *scene);
 int					exit_program(t_scene *scene);
+void 				gc_init();
+void 				*ft_malloc(size_t size);
+void 				ft_free(void *ptr);
+void 				ft_free_all();
 
 #endif

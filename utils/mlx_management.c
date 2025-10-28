@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_management.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/10 15:17:21 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/25 16:59:18 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,10 +37,10 @@ t_mlx	*mlx_setup(int width, int height, const char *title)
 	t_mlx	*mlx;
 	t_img	*img;
 
-	mlx = malloc(sizeof(t_mlx));
+	mlx = ft_malloc(sizeof(t_mlx));
 	if (!mlx)
 		return (NULL);
-	img = malloc(sizeof(t_img));
+	img = ft_malloc(sizeof(t_img));
 	if (!img)
 		return (free(mlx), NULL);
 	mlx->mlx = mlx_init();

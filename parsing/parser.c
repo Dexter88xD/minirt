@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/10/25 16:40:42 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/28 19:27:42 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ int	parse_scene(char *file, t_scene *scene)
 	char	*line;
 	int		i;
 
+	gc_init();
 	if (!(check_rt(file)))
 	{
 		printf("Error: Invalid file\n");
@@ -106,6 +107,7 @@ t_color	parse_color(char *str)
 	if (!s || ft_num_tokens(s) != 3)
 	{
 		printf("Invalid color format!");
+		ft_free_all();
 		exit(1);
 	}
 	color.r = ft_atof(s[0]);
@@ -115,6 +117,7 @@ t_color	parse_color(char *str)
 			&& color.b >= 0 && color.b <= 255))
 	{
 		printf("Color value out of range!");
+		ft_free_all();
 		exit(1);
 	}
 	color.r = color.r / 255.0;
@@ -129,17 +132,20 @@ void	parse_ambient(char **tokens, t_scene *scene)
 	if (scene->ambient.ratio != 0)
 	{
 		printf("Duplicate ambient!");
+		ft_free_all();
 		exit(1);
 	}
 	if (ft_num_tokens(tokens) != 3)
 	{
 		printf("Invalid syntax");
+		ft_free_all();
 		exit(1);
 	}
 	scene->ambient.ratio = ft_atof(tokens[1]);
 	if (scene->ambient.ratio < 0.0 || scene->ambient.ratio > 1.0)
 	{
 		printf("Ambient ratio out of range!");
+		ft_free_all();
 		exit(1);
 	}
 	scene->ambient.color = parse_color(tokens[2]);
@@ -154,6 +160,7 @@ t_vec3	parse_vec3(char *str)
 	if (!s || ft_num_tokens(s) != 3)
 	{
 		printf("Invalid vector format!");
+		ft_free_all();
 		exit(1);
 	}
 	vec.x = ft_atof(s[0]);
@@ -168,6 +175,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 4)
 	{
 		printf("Invalid synatx!");
+		ft_free_all();
 		exit(1);
 	}
 	scene->camera.pos = parse_vec3(tokens[1]);
@@ -176,6 +184,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 	if (scene->camera.fov < 0 || scene->camera.fov > 180)
 	{
 		printf("Invalid FOV");
+		ft_free_all();
 		exit(1);
 	}
 }
@@ -187,12 +196,14 @@ void	parse_light(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) < 4)
 	{
 		printf("Invalid syntax!");
+		ft_free_all();
 		exit(1);
 	}
-	light = malloc(sizeof(t_light));
+	light = ft_malloc(sizeof(t_light));
 	if (!light)
 	{
-		printf("malloc ahbabe!");
+		printf("ft_malloc ahbabe!");
+		ft_free_all();
 		exit(1);
 	}
 	light->pos = parse_vec3(tokens[1]);
@@ -216,13 +227,14 @@ void	parse_sphere(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 4)
 	{
 		printf("Invalid syntax!!");
+		ft_free_all();
 		exit(1);
 	}
-	sphere = malloc(sizeof(t_sphere));
+	sphere = ft_malloc(sizeof(t_sphere));
 	sphere->center = parse_vec3(tokens[1]);
 	sphere->radius = ft_atof(tokens[2]) / 2;
 	sphere->color = parse_color(tokens[3]);
-	object = malloc(sizeof(t_object));
+	object = ft_malloc(sizeof(t_object));
 	object->type = SPHERE;
 	object->data = sphere;
 	object->next = scene->objects;
@@ -237,13 +249,14 @@ void	parse_plane(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 4)
 	{
 		printf("Invalid syntax!");
+		ft_free_all();
 		exit(1);
 	}
-	plane = malloc(sizeof(t_plane));
+	plane = ft_malloc(sizeof(t_plane));
 	plane->color = parse_color(tokens[3]);
 	plane->normal = vec_norm(parse_vec3(tokens[2]));
 	plane->point = parse_vec3(tokens[1]);
-	object = malloc(sizeof(t_object));
+	object = ft_malloc(sizeof(t_object));
 	object->type = PLANE;
 	object->data = plane;
 	object->next = scene->objects;
@@ -258,15 +271,16 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 6)
 	{
 		printf("Invalid syntax!");
+		ft_free_all();
 		exit(1);
 	}
-	cy = malloc(sizeof(t_cylinder));
+	cy = ft_malloc(sizeof(t_cylinder));
 	cy->pos = parse_vec3(tokens[1]);
 	cy->axis = vec_norm(parse_vec3(tokens[2]));
 	cy->radius = atof(tokens[3]) / 2.0;
 	cy->height = atof(tokens[4]);
 	cy->color = parse_color(tokens[5]);
-	obj = malloc(sizeof(t_object));
+	obj = ft_malloc(sizeof(t_object));
 	obj->type = CYLINDER;
 	obj->data = cy;
 	obj->next = scene->objects;
