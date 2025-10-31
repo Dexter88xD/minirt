@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:52 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/21 10:59:25 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/31 14:15:23 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,13 +19,12 @@ t_vec3	pixel_to_ndc(int px, int py, t_view *view)
 
 	ndc.x = (2 * (px + 0.5) / view->width - 1) * view->aspect * view->scale;
 	ndc.y = (1 - 2 * (py + 0.5) / view->height) * view->scale;
-	ndc.z = -1;
+	ndc.z = 0;
 	return (ndc);
 }
 
 t_vec3	ndc_to_camera(t_vec3 ndc, t_camera *cam)
 {
-	t_vec3	x;
 	t_vec3	dir;
 	t_vec3	u;
 	t_vec3	v;
@@ -33,9 +32,9 @@ t_vec3	ndc_to_camera(t_vec3 ndc, t_camera *cam)
 
 	u = cam->basis.u;
 	v = cam->basis.v;
-	w = cam->basis.w;
-	x = vec_add(vec_scale(u, ndc.x), vec_scale(v, ndc.y));
-	dir = vec_add(x, vec_scale(w, ndc.z));
+	w = vec_negate(cam->basis.w);
+	dir = vec_add(vec_scale(u, ndc.x), vec_scale(v, ndc.y));
+	dir = vec_add(dir, w);
 	return (dir);
 }
 

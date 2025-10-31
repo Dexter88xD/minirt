@@ -6,13 +6,13 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/28 19:17:24 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/31 07:17:18 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-static void	initialise_scene_view(t_view	*view, t_scene *scene)
+static void	initialise_scene_view(t_view *view, t_scene *scene)
 {
 	view->width = WIDTH;
 	view->height = HEIGHT;
@@ -37,8 +37,8 @@ int	main(int argc, char **argv)
 	if (parse_scene(file_path, &scene))
 		return (ft_printf("Error: Failed to parse scene\n"), -1);
 	else
-		printf("parsing was successful!\n");
-	print_scene_data(&scene);
+		ft_printf("parsing was successful!\n");
+	// print_scene_data(&scene);
 	init_scene(&scene, &view);
 	mlx = mlx_setup(WIDTH, HEIGHT, "MiniRT");
 	if (!mlx)

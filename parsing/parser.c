@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/10/28 19:27:42 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/10/30 16:48:39 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ int	parse_scene(char *file, t_scene *scene)
 	gc_init();
 	if (!(check_rt(file)))
 	{
-		printf("Error: Invalid file\n");
+		ft_printf("Error: Invalid file\n");
 		return (1);
 	}
 	fd = open(file, O_RDONLY);
@@ -82,7 +82,7 @@ void	parse_line(char *line, t_scene *scene)
 	else if (ft_strcmp(tokens[0], "cy") == 0)
 		parse_cylinder(tokens, scene);
 	else
-		printf("Error ahbebe\n");
+		ft_printf("Error ahbebe\n");
 	// free
 }
 
@@ -106,7 +106,7 @@ t_color	parse_color(char *str)
 	s = ft_split(str, ',');
 	if (!s || ft_num_tokens(s) != 3)
 	{
-		printf("Invalid color format!");
+		ft_printf("Invalid color format!");
 		ft_free_all();
 		exit(1);
 	}
@@ -116,7 +116,7 @@ t_color	parse_color(char *str)
 	if (!(color.r >= 0 && color.r <= 255 && color.g >= 0 && color.g <= 255
 			&& color.b >= 0 && color.b <= 255))
 	{
-		printf("Color value out of range!");
+		ft_printf("Color value out of range!");
 		ft_free_all();
 		exit(1);
 	}
@@ -131,20 +131,20 @@ void	parse_ambient(char **tokens, t_scene *scene)
 {
 	if (scene->ambient.ratio != 0)
 	{
-		printf("Duplicate ambient!");
+		ft_printf("Duplicate ambient!");
 		ft_free_all();
 		exit(1);
 	}
 	if (ft_num_tokens(tokens) != 3)
 	{
-		printf("Invalid syntax");
+		ft_printf("Invalid syntax");
 		ft_free_all();
 		exit(1);
 	}
 	scene->ambient.ratio = ft_atof(tokens[1]);
 	if (scene->ambient.ratio < 0.0 || scene->ambient.ratio > 1.0)
 	{
-		printf("Ambient ratio out of range!");
+		ft_printf("Ambient ratio out of range!");
 		ft_free_all();
 		exit(1);
 	}
@@ -159,7 +159,7 @@ t_vec3	parse_vec3(char *str)
 	s = ft_split(str, ',');
 	if (!s || ft_num_tokens(s) != 3)
 	{
-		printf("Invalid vector format!");
+		ft_printf("Invalid vector format!");
 		ft_free_all();
 		exit(1);
 	}
@@ -174,7 +174,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 {
 	if (ft_num_tokens(tokens) != 4)
 	{
-		printf("Invalid synatx!");
+		ft_printf("Invalid synatx!");
 		ft_free_all();
 		exit(1);
 	}
@@ -183,7 +183,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 	scene->camera.fov = ft_atof(tokens[3]);
 	if (scene->camera.fov < 0 || scene->camera.fov > 180)
 	{
-		printf("Invalid FOV");
+		ft_printf("Invalid FOV");
 		ft_free_all();
 		exit(1);
 	}
@@ -193,16 +193,17 @@ void	parse_light(char **tokens, t_scene *scene)
 {
 	t_light	*light;
 
+	// I think this one should be: if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
 	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) < 4)
 	{
-		printf("Invalid syntax!");
+		ft_printf("Invalid syntax!");
 		ft_free_all();
 		exit(1);
 	}
 	light = ft_malloc(sizeof(t_light));
 	if (!light)
 	{
-		printf("ft_malloc ahbabe!");
+		ft_printf("ft_malloc ahbabe!");
 		ft_free_all();
 		exit(1);
 	}
@@ -226,7 +227,7 @@ void	parse_sphere(char **tokens, t_scene *scene)
 
 	if (ft_num_tokens(tokens) != 4)
 	{
-		printf("Invalid syntax!!");
+		ft_printf("Invalid syntax!!");
 		ft_free_all();
 		exit(1);
 	}
@@ -248,7 +249,7 @@ void	parse_plane(char **tokens, t_scene *scene)
 
 	if (ft_num_tokens(tokens) != 4)
 	{
-		printf("Invalid syntax!");
+		ft_printf("Invalid syntax!");
 		ft_free_all();
 		exit(1);
 	}
@@ -270,7 +271,7 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 
 	if (ft_num_tokens(tokens) != 6)
 	{
-		printf("Invalid syntax!");
+		ft_printf("Invalid syntax!");
 		ft_free_all();
 		exit(1);
 	}
