@@ -1,3 +1,15 @@
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
+#    Updated: 2025/11/01 14:12:38 by sohamdan         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
+
 #This is the Captin speaking!
 #Let's get this ship going!
 
@@ -5,34 +17,37 @@
 # COLOURS
 # ──────────────────────────────────────────────────────────────────────────────
 
-BLACK        = \\033[0;30m
-RED          = \\033[0;31m
-GREEN        = \\033[0;32m
-YELLOW       = \\033[0;33m
-BLUE         = \\033[0;34m
-MAGENTA      = \\033[0;35m
-CYAN         = \\033[0;36m
-WHITE        = \\033[0;37m
+BLACK        = \033[0;30m
+RED          = \033[0;31m
+GREEN        = \033[0;32m
+YELLOW       = \033[0;33m
+BLUE         = \033[0;34m
+MAGENTA      = \033[0;35m
+CYAN         = \033[0;36m
+WHITE        = \033[0;37m
 
-BOLD_BLACK   = \\033[1;30m
-BOLD_RED     = \\033[1;31m
-BOLD_GREEN   = \\033[1;32m
-BOLD_YELLOW  = \\033[1;33m
-BOLD_BLUE    = \\033[1;34m
-BOLD_MAGENTA = \\033[1;35m
-BOLD_CYAN    = \\033[1;36m
-BOLD_WHITE   = \\033[1;37m
+BOLD_BLACK   = \033[1;30m
+BOLD_RED     = \033[1;31m
+BOLD_GREEN   = \033[1;32m
+BOLD_YELLOW  = \033[1;33m
+BOLD_BLUE    = \033[1;34m
+BOLD_MAGENTA = \033[1;35m
+BOLD_CYAN    = \033[1;36m
+BOLD_WHITE   = \033[1;37m
 
-RESET        = \\033[0m
+RESET        = \033[0m
 
 # ──────────────────────────────────────────────────────────────────────────────
 # COMPILER SETTINGS
 # ──────────────────────────────────────────────────────────────────────────────
 
 CC			= cc
+
 CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
+
 LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
 #LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
+
 RM			= rm -rf
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -78,20 +93,58 @@ SRCS			= main.c \
 OBJECTS			= $(addprefix $(OBJ_DIR)/, $(SRCS:.c=.o))
 
 # ──────────────────────────────────────────────────────────────────────────────
+# BONUS
+# ──────────────────────────────────────────────────────────────────────────────
+
+BONUS_DIR		= bonus
+
+NAME_BONUS		= minirt_bonus
+
+MATH_SRCS_BONUS		= vec_ops1_bonus.c vec_ops2_bonus.c color_ops_bonus.c
+
+PARSING_SRCS_BONUS	= parser_bonus.c
+
+RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
+						  intersect_sphere_bonus.c intersect_cylinder_bonus.c \
+						  intersect_plane_bonus.c render_bonus.c lighting_bonus.c
+
+UTILS_SRCS_BONUS		= intersect_cylinder_util_bonus.c mlx_management_bonus.c \
+						  ft_atof_bonus.c test_print_bonus.c ft_malloc_bonus.c
+
+SRCS_BONUS		= $(BONUS_DIR)/main_bonus.c \
+				$(addprefix $(BONUS_DIR)/$(MATH_DIR)/, $(MATH_SRCS_BONUS)) \
+				$(addprefix $(BONUS_DIR)/$(PARSING_DIR)/, $(PARSING_SRCS_BONUS)) \
+				$(addprefix $(BONUS_DIR)/$(RAYTRACER_DIR)/, $(RAYTRACER_SRCS_BONUS)) \
+				$(addprefix $(BONUS_DIR)/$(UTILS_DIR)/, $(UTILS_SRCS_BONUS))
+
+OBJECTS_BONUS	= $(addprefix $(OBJ_DIR)/, $(SRCS_BONUS:.c=.o))
+
+# ──────────────────────────────────────────────────────────────────────────────
 # TARGETS
 # ──────────────────────────────────────────────────────────────────────────────
 
-.PHONY: all clean fclean re
+.PHONY: all clean fclean re bonus
 
 all: $(NAME)
+
+bonus: $(NAME_BONUS)
 
 $(NAME): $(OBJECTS) $(LIBFT)/libft.a
 	@$(CC) -o $(NAME) $(OBJECTS) $(LIB_FLAGS)
 	@echo "$(BOLD_GREEN)Executable ready!$(RESET)"
 
+$(NAME_BONUS): $(OBJECTS_BONUS) $(LIBFT)/libft.a
+	@$(CC) -o $(NAME_BONUS) $(OBJECTS_BONUS) $(LIB_FLAGS)
+	@echo "$(BOLD_GREEN)Bonus executable ready!$(RESET)"
+
 $(OBJ_DIR)/%.o: %.c
 	@mkdir -p $(dir $@)
 	@$(CC) $(CFLAGS) -c $< -o $@
+	@echo "$(CYAN)Compiling $<!$(RESET)"
+
+$(OBJ_DIR)/$(BONUS_DIR)/%.o: $(BONUS_DIR)/%.c
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -I $(BONUS_DIR)/includes -c $< -o $@
 	@echo "$(CYAN)Compiling $<!$(RESET)"
 
 $(LIBFT)/libft.a:
@@ -104,6 +157,6 @@ clean:
 
 fclean: clean
 	@echo "$(BOLD_RED)Cleaning executable…$(RESET)"
-	@$(RM) $(NAME)
+	@$(RM) $(NAME) $(NAME_BONUS)
 
 re: fclean all
