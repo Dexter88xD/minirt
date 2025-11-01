@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/29 11:59:57 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/01 10:03:40 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -275,7 +275,7 @@ bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 /****************LIGHTING****************/
 
 void				shade(t_scene *sc, t_hit *rec);
-bool				shadowed(t_scene *sc, t_vec3 p, t_light *l);
+bool				shadowed(t_scene *sc, t_hit *rec, t_vec3 l);
 
 /****************RENDERING****************/
 
