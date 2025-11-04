@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/03 03:46:20 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/04 16:34:57 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,8 +20,8 @@ int	handle_close(t_mlx *mlx)
 		mlx_destroy_image(mlx->mlx, mlx->img->ptr);
 	if (mlx->win)
 		mlx_destroy_window(mlx->mlx, mlx->win);
-	free(mlx->img);
-	free(mlx);
+	if (mlx->gc)
+		ft_free_all(mlx->gc);
 	exit(0);
 }
 
@@ -32,15 +32,16 @@ int	handle_key(int keycode, t_mlx *mlx)
 	return (0);
 }
 
-t_mlx	*mlx_setup(t_gc_node *gc,int width, int height, const char *title)
+t_mlx	*mlx_setup(t_gc_node *gc, int width, int height, const char *title)
 {
 	t_mlx	*mlx;
 	t_img	*img;
 
-	mlx = ft_malloc(gc,sizeof(t_mlx));
+	mlx = ft_malloc(gc, sizeof(t_mlx));
 	if (!mlx)
 		return (NULL);
-	img = ft_malloc(gc,sizeof(t_img));
+	mlx->gc = gc;
+	img = ft_malloc(gc, sizeof(t_img));
 	if (!img)
 		return (free(mlx), NULL);
 	mlx->mlx = mlx_init();

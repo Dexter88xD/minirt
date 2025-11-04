@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 16:18:47 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/03 03:24:33 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/04 16:35:20 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	gc_init(t_gc_node *gc)
 	gc->head = NULL;
 }
 
-void	*ft_malloc(t_gc_node *gc,size_t size)
+void	*ft_malloc(t_gc_node *gc, size_t size)
 {
 	void	*ptr;
 	t_gc	*node;

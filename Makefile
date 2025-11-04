@@ -6,7 +6,7 @@
 #    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/02 22:57:36 by mbouyi           ###   ########.fr        #
+#    Updated: 2025/11/04 17:27:11 by mbouyi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,8 +45,8 @@ CC			= cc
 
 CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
 
-# LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
-LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
+LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
+# LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 
 RM			= rm -rf
 
@@ -56,8 +56,8 @@ RM			= rm -rf
 
 LIBFT			= ./libft
 
-# MINILIB			= /usr/include/minilibx-linux/
-MINILIB		= ./minilibx_opengl_20191021
+MINILIB			= /usr/include/minilibx-linux/
+# MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 
@@ -77,7 +77,7 @@ NAME			= minirt
 
 MATH_SRCS		= vec_ops1.c vec_ops2.c color_ops.c
 
-PARSING_SRCS	= parser.c
+PARSING_SRCS	= parser.c error.c helper.c parser_utils.c
 
 RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
 				  intersect_cylinder.c intersect_plane.c render.c lighting.c

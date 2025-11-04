@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/03 03:47:18 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/04 15:33:45 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@ static void	initialise_scene_view(t_view *view, t_scene *scene)
 
 int	main(int argc, char **argv)
 {
-	char	*file_path;
-	t_scene	scene;
-	t_view	view;
-	t_mlx	*mlx;
-	t_gc_node gc;
+	char		*file_path;
+	t_scene		scene;
+	t_view		view;
+	t_mlx		*mlx;
+	t_gc_node	gc;
 
 	if (argc < 2)
 		ft_error(NULL, "minirt: usage: ./minirt <scene.rt>");
