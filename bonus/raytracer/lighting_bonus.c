@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   lighting_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/01 11:29:00 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:10:47 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "../includes/minirt_bonus.h"
 
 static bool	block_scene(t_ray ray, t_scene *scene, double l_dist)
 {
@@ -39,7 +39,7 @@ bool	shadowed(t_scene *sc, t_hit *rec, t_vec3 l)
 
 	shadow_ray.orig = vec_add(rec->point, vec_scale(rec->normal, 1e-6));
 	shadow_ray.dir = l;
-	light_dist = vec_len(vec_sub(sc->lights.pos, rec->point));
+	light_dist = vec_len(vec_sub(sc->lights->pos, rec->point));
 	return (block_scene(shadow_ray, sc, light_dist));
 }
 
@@ -52,15 +52,15 @@ void	shade(t_scene *sc, t_hit *rec)
 
 	ambient = color_mul(sc->ambient.color, rec->color);
 	ambient = color_scale(ambient, sc->ambient.ratio);
-	l = vec_norm(vec_sub(sc->lights.pos, rec->point));
+	l = vec_norm(vec_sub(sc->lights->pos, rec->point));
 	if (shadowed(sc, rec, l) == true)
 		rec->color = ambient;
 	else
 	{
 		lambert = fmax(0.0, vec_dot(rec->normal, l));
-		diffuse = color_mul(sc->lights.color, rec->color);
+		diffuse = color_mul(sc->lights->color, rec->color);
 		diffuse = color_scale(diffuse, lambert);
-		diffuse = color_scale(diffuse, sc->lights.ratio);
+		diffuse = color_scale(diffuse, sc->lights->ratio);
 		rec->color = color_add(ambient, diffuse);
 	}
 }

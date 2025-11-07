@@ -6,7 +6,7 @@
 #    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/04 17:27:11 by mbouyi           ###   ########.fr        #
+#    Updated: 2025/11/07 17:03:16 by mbouyi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -45,8 +45,8 @@ CC			= cc
 
 CFLAGS		= -Wall -Wextra -Werror -I $(MINILIB) -I $(LIBFT) -I ./includes -g
 
-LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
-# LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
+# LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
+LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 
 RM			= rm -rf
 
@@ -56,8 +56,8 @@ RM			= rm -rf
 
 LIBFT			= ./libft
 
-MINILIB			= /usr/include/minilibx-linux/
-# MINILIB		= ./minilibx_opengl_20191021
+# MINILIB			= /usr/include/minilibx-linux/
+MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 
@@ -102,7 +102,7 @@ NAME_BONUS		= minirt_bonus
 
 MATH_SRCS_BONUS		= vec_ops1_bonus.c vec_ops2_bonus.c color_ops_bonus.c
 
-PARSING_SRCS_BONUS	= parser_bonus.c
+PARSING_SRCS_BONUS	= parser_bonus.c error_bonus.c helper_bonus.c parser_utils_bonus.c
 
 RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
 						  intersect_sphere_bonus.c intersect_cylinder_bonus.c \

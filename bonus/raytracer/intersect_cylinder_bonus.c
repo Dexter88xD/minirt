@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_cylinder_bonus.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/01 11:28:16 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:05:18 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "../includes/minirt_bonus.h"
 
 static void	calculate_sides(t_ray ray, t_cylinder *c, t_info *info)
 {

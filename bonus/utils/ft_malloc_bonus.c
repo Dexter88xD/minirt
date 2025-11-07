@@ -3,24 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_malloc_bonus.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 16:18:47 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/01 11:29:00 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:06:33 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "../includes/minirt_bonus.h"
 
-static t_gc_node	g_gc;
-
-void	gc_init(void)
+void	gc_init(t_gc_node *gc)
 {
-	//remove the global variable, it's forbidden!
-	g_gc.head = NULL;
+	gc->head = NULL;
 }
 
-void	*ft_malloc(size_t size)
+void	*ft_malloc(t_gc_node *gc, size_t size)
 {
 	void	*ptr;
 	t_gc	*node;
@@ -35,19 +32,19 @@ void	*ft_malloc(size_t size)
 		return (NULL);
 	}
 	node->ptr = ptr;
-	node->next = g_gc.head;
-	g_gc.head = node;
+	node->next = gc->head;
+	gc->head = node;
 	return (ptr);
 }
 
-void	ft_free(void *ptr)
+void	ft_free(t_gc_node *gc, void *ptr)
 {
 	t_gc	*curr;
 	t_gc	*prev;
 
 	if (!ptr)
 		return ;
-	curr = g_gc.head;
+	curr = gc->head;
 	prev = NULL;
 	while (curr)
 	{
@@ -56,7 +53,7 @@ void	ft_free(void *ptr)
 			if (prev)
 				prev->next = curr->next;
 			else
-				g_gc.head = curr->next;
+				gc->head = curr->next;
 			free(curr->ptr);
 			free(curr);
 			return ;
@@ -66,12 +63,12 @@ void	ft_free(void *ptr)
 	}
 }
 
-void	ft_free_all(void)
+void	ft_free_all(t_gc_node *gc)
 {
 	t_gc	*curr;
 	t_gc	*next;
 
-	curr = g_gc.head;
+	curr = gc->head;
 	while (curr)
 	{
 		next = curr->next;
@@ -79,5 +76,5 @@ void	ft_free_all(void)
 		free(curr);
 		curr = next;
 	}
-	g_gc.head = NULL;
+	gc->head = NULL;
 }

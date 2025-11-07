@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   minirt.h                                           :+:      :+:    :+:   */
+/*   minirt_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/01 10:03:40 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:14:15 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -114,6 +114,8 @@ typedef struct s_light
 	t_vec3			pos;
 	double			ratio;
 	t_color			color;
+	struct s_light	*next;
+	
 }					t_light;
 
 typedef struct s_sphere
@@ -121,6 +123,8 @@ typedef struct s_sphere
 	t_vec3			center;
 	double			radius;
 	t_color			color;
+	double			k_s;
+	double			shininess;
 }					t_sphere;
 
 typedef struct s_plane
@@ -128,6 +132,8 @@ typedef struct s_plane
 	t_vec3			point;
 	t_vec3			normal;
 	t_color			color;
+	double			k_s;
+	double			shininess;
 }					t_plane;
 
 typedef struct s_cylinder
@@ -137,6 +143,8 @@ typedef struct s_cylinder
 	double			radius;
 	double			height;
 	t_color			color;
+	double			k_s;
+	double			shininess;
 }					t_cylinder;
 
 typedef struct s_object
@@ -146,12 +154,24 @@ typedef struct s_object
 	struct s_object	*next;
 }					t_object;
 
+typedef struct s_gc
+{
+	void			*ptr;
+	struct s_gc		*next;
+}					t_gc;
+
+typedef struct s_gc_node
+{
+	t_gc			*head;
+}					t_gc_node;
+
 typedef struct s_scene
 {
 	t_camera		camera;
-	t_light			lights;
+	t_light			*lights;
 	t_object		*objects;
 	t_ambiant		ambient;
+	t_gc_node		*gc;
 }					t_scene;
 
 typedef struct s_img
@@ -168,6 +188,7 @@ typedef struct s_mlx
 	void			*mlx;
 	void			*win;
 	t_img			*img;
+	t_gc_node		*gc;
 }					t_mlx;
 
 // coefficients for caps and cylinder calculations
@@ -189,17 +210,6 @@ typedef struct s_hit_info
 	bool			valid[4];
 }					t_info;
 
-typedef struct s_gc
-{
-	void			*ptr;
-	struct s_gc		*next;
-}					t_gc;
-
-typedef struct s_gc_node
-{
-	t_gc			*head;
-}					t_gc_node;
-
 /****************PRINT TEST****************/
 
 void				print_color(t_color color);
@@ -213,12 +223,16 @@ void				print_scene_data(t_scene *scene);
 
 int					check_rt(char *str);
 int					ft_num_tokens(char **token);
+int					is_valid_num(char *str);
 int					parse_scene(char *file, t_scene *scene);
 
-t_color				parse_color(char *str);
+t_color				parse_color(char *str, t_scene *scene);
 
-t_vec3				parse_vec3(char *str);
+t_vec3				parse_vec3(char *str, t_scene *scene);
 
+void				validate_color(char **s, t_color *color, t_scene *scene);
+void				handle_id(char **tokens, t_scene *scene);
+void				process_line(char *line);
 void				parse_line(char *line, t_scene *scene);
 void				parse_ambient(char **tokens, t_scene *scene);
 void				parse_camera(char **tokens, t_scene *scene);
@@ -285,16 +299,17 @@ void				my_mlx_pixel_put(t_img *data, int x, int y, int color);
 
 /****************INITIALISATION AND WINDOW MANAGEMENT****************/
 
-t_mlx				*mlx_setup(int width, int height, const char *title);
+t_mlx				*mlx_setup(t_gc_node *gc, int width, int height,
+					const char *title);
 void				mlx_display(t_mlx *mlx);
 
 /****************CLEAN-UP & ERRORS****************/
 
-void				free_scene(t_scene *scene);
-int					exit_program(t_scene *scene);
-void				gc_init(void);
-void				*ft_malloc(size_t size);
-void				ft_free(void *ptr);
-void				ft_free_all(void);
+void				gc_init(t_gc_node *gc);
+void				*ft_malloc(t_gc_node *gc, size_t size);
+void				ft_free(t_gc_node *gc, void *ptr);
+void				ft_free_all(t_gc_node *gc);
+void				ft_error(t_scene *sc, char *msg);
+void				ft_free_split(char **split);
 
 #endif

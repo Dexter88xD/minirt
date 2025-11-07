@@ -3,221 +3,86 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/01 11:29:00 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:21:13 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
-
-int	check_rt(char *str)
-{
-	char	*extension;
-
-	extension = ft_strrchr(str, '.');
-	if (!extension)
-		return (0);
-	if (extension == str)
-		return (0);
-	else if (*(extension - 1) == '/')
-		return (0);
-	else if (!ft_strcmp(extension, ".rt"))
-		return (1);
-	return (0);
-}
-
-int	parse_scene(char *file, t_scene *scene)
-{
-	int		fd;
-	char	*line;
-	int		i;
-
-	gc_init();
-	if (!(check_rt(file)))
-	{
-		ft_printf("Error: Invalid file\n");
-		return (1);
-	}
-	fd = open(file, O_RDONLY);
-	if (fd == -1)
-		return (1);
-	while ((line = get_next_line(fd)))
-	{
-		i = 0;
-		while (line[i])
-		{
-			if (line[i] == '\t')
-				line[i] = ' ';
-			i++;
-		}
-		i = 0;
-		while (line[i] && line[i] != '\n')
-			i++;
-		line[i] = '\0';
-		if (line[0] != '\0')
-			parse_line(line, scene);
-		free(line);
-	}
-	close(fd);
-	return (0);
-}
-
-void	parse_line(char *line, t_scene *scene)
-{
-	char	**tokens;
-
-	tokens = ft_split(line, ' ');
-	if (ft_strcmp(tokens[0], "A") == 0)
-		parse_ambient(tokens, scene);
-	else if (ft_strcmp(tokens[0], "C") == 0)
-		parse_camera(tokens, scene);
-	else if (ft_strcmp(tokens[0], "L") == 0)
-		parse_light(tokens, scene);
-	else if (ft_strcmp(tokens[0], "sp") == 0)
-		parse_sphere(tokens, scene);
-	else if (ft_strcmp(tokens[0], "pl") == 0)
-		parse_plane(tokens, scene);
-	else if (ft_strcmp(tokens[0], "cy") == 0)
-		parse_cylinder(tokens, scene);
-	else
-		ft_printf("Error ahbebe\n");
-	// free
-}
-
-int	ft_num_tokens(char **token)
-{
-	int	i;
-
-	i = 0;
-	if (!token)
-		return (0);
-	while (token[i])
-		i++;
-	return (i);
-}
-
-t_color	parse_color(char *str)
-{
-	char	**s;
-	t_color	color;
-
-	s = ft_split(str, ',');
-	if (!s || ft_num_tokens(s) != 3)
-	{
-		ft_printf("Invalid color format!");
-		ft_free_all();
-		exit(1);
-	}
-	color.r = ft_atof(s[0]);
-	color.g = ft_atof(s[1]);
-	color.b = ft_atof(s[2]);
-	if (!(color.r >= 0 && color.r <= 255 && color.g >= 0 && color.g <= 255
-			&& color.b >= 0 && color.b <= 255))
-	{
-		ft_printf("Color value out of range!");
-		ft_free_all();
-		exit(1);
-	}
-	color.r = color.r / 255.0;
-	color.g = color.g / 255.0;
-	color.b = color.b / 255.0;
-	// freezplit
-	return (color);
-}
-
-void	parse_ambient(char **tokens, t_scene *scene)
-{
-	if (scene->ambient.ratio != 0)
-	{
-		ft_printf("Duplicate ambient!");
-		ft_free_all();
-		exit(1);
-	}
-	if (ft_num_tokens(tokens) != 3)
-	{
-		ft_printf("Invalid syntax");
-		ft_free_all();
-		exit(1);
-	}
-	scene->ambient.ratio = ft_atof(tokens[1]);
-	if (scene->ambient.ratio < 0.0 || scene->ambient.ratio > 1.0)
-	{
-		ft_printf("Ambient ratio out of range!");
-		ft_free_all();
-		exit(1);
-	}
-	scene->ambient.color = parse_color(tokens[2]);
-}
-
-t_vec3	parse_vec3(char *str)
-{
-	char	**s;
-	t_vec3	vec;
-
-	s = ft_split(str, ',');
-	if (!s || ft_num_tokens(s) != 3)
-	{
-		ft_printf("Invalid vector format!");
-		ft_free_all();
-		exit(1);
-	}
-	vec.x = ft_atof(s[0]);
-	vec.y = ft_atof(s[1]);
-	vec.z = ft_atof(s[2]);
-	// freezplit
-	return (vec);
-}
+#include "../includes/minirt_bonus.h"
 
 void	parse_camera(char **tokens, t_scene *scene)
 {
+	if (scene->camera.fov != 0)
+		ft_error(scene, "Error: Duplicate camera!");
 	if (ft_num_tokens(tokens) != 4)
-	{
-		ft_printf("Invalid synatx!");
-		ft_free_all();
-		exit(1);
-	}
-	scene->camera.pos = parse_vec3(tokens[1]);
-	scene->camera.dir = parse_vec3(tokens[2]);
+		ft_error(scene, "Error: Invalid syntax!");
+	scene->camera.pos = parse_vec3(tokens[1], scene);
+	scene->camera.dir = parse_vec3(tokens[2], scene);
+	if (!is_valid_num(tokens[3]))
+		ft_error(scene, "Error: Invalid FOV!");
 	scene->camera.fov = ft_atof(tokens[3]);
 	if (scene->camera.fov < 0 || scene->camera.fov > 180)
-	{
-		ft_printf("Invalid FOV");
-		ft_free_all();
-		exit(1);
-	}
+		ft_error(scene, "Error: Invalid FOV range!");
+	scene->camera.dir = vec_norm(scene->camera.dir);
 }
 
 void	parse_light(char **tokens, t_scene *scene)
 {
 	t_light	*light;
+	t_light *curr;
 
-	// I think this one should be: if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
-	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) < 4)
-	{
-		ft_printf("Invalid syntax!");
-		ft_free_all();
-		exit(1);
-	}
-	light = ft_malloc(sizeof(t_light));
-	if (!light)
-	{
-		ft_printf("ft_malloc ahbabe!");
-		ft_free_all();
-		exit(1);
-	}
-	light->pos = parse_vec3(tokens[1]);
+	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
+		ft_error(scene, "Error: Invalid syntax!");
+	light = ft_malloc(scene->gc,sizeof(t_light));
+	if(!light)
+		ft_error(scene,"Error: Malloc failed!");
+	light->pos = parse_vec3(tokens[1], scene);
+	if (!is_valid_num(tokens[2]))
+		ft_error(scene, "Error: Invalid brightness!");
 	light->ratio = ft_atof(tokens[2]);
+	if (light->ratio < 0.0 || light->ratio > 1.0)
+		ft_error(scene, "Error: Light brightness out of range!");
 	if (tokens[3])
-		light->color = parse_color(tokens[3]);
+		light->color = parse_color(tokens[3], scene);
 	else
 	{
 		light->color.r = 1;
 		light->color.g = 1;
 		light->color.b = 1;
 	}
-	scene->lights = *light;
+	light->next = NULL;
+	if(!scene->lights)
+		scene->lights = light;
+	else
+	{
+		curr = scene->lights;
+		while (curr->next)
+			curr = curr->next;
+		curr->next = light;
+	}
+}
+void parse_specular(char **tokens,int i,double *k_s,double *shininess,t_scene *scene)
+{
+	*k_s = 0.0;
+	*shininess = 0.0;
+	if(tokens[i])
+	{
+		if(!is_valid_num(tokens[i]))
+			ft_error(scene,"Error: Invalid specular strength!");
+		*k_s = ft_atof(tokens[i]);
+		if(*k_s < 0.0 || *k_s > 1.0)
+			ft_error(scene,"Error: Specular strength out of range!");
+	}
+	if(tokens[i + 1])
+	{
+		if(!is_valid_num(tokens[i + 1]))
+			ft_error(scene,"Error: Invalid shininess!");
+		*shininess = ft_atof(tokens[i + 1]);
+		if(*shininess < 1.0 || *shininess > 256.0)
+			ft_error(scene, "Error: Shininess out of range!");
+	}
 }
 
 void	parse_sphere(char **tokens, t_scene *scene)
@@ -225,17 +90,22 @@ void	parse_sphere(char **tokens, t_scene *scene)
 	t_sphere	*sphere;
 	t_object	*object;
 
-	if (ft_num_tokens(tokens) != 4)
-	{
-		ft_printf("Invalid syntax!!");
-		ft_free_all();
-		exit(1);
-	}
-	sphere = ft_malloc(sizeof(t_sphere));
-	sphere->center = parse_vec3(tokens[1]);
+	if (ft_num_tokens(tokens) < 4 || ft_num_tokens(tokens) > 6)
+		ft_error(scene, "Error: Invalid syntax!");
+	sphere = ft_malloc(scene->gc, sizeof(t_sphere));
+	if (!sphere)
+		ft_error(scene, "Error: Malloc failed!");
+	sphere->center = parse_vec3(tokens[1], scene);
+	if (!is_valid_num(tokens[2]))
+		ft_error(scene, "Error: Invalid sphere diameter!");
 	sphere->radius = ft_atof(tokens[2]) / 2;
-	sphere->color = parse_color(tokens[3]);
-	object = ft_malloc(sizeof(t_object));
+	if (sphere->radius <= 0)
+		ft_error(scene, "Error: Sphere diameter must be positive!");
+	sphere->color = parse_color(tokens[3], scene);
+	parse_specular(tokens,4,&sphere->k_s, &sphere->shininess,scene);
+	object = ft_malloc(scene->gc, sizeof(t_object));
+	if (!object)
+		ft_error(scene, "Error: Malloc failed!");
 	object->type = SPHERE;
 	object->data = sphere;
 	object->next = scene->objects;
@@ -247,17 +117,18 @@ void	parse_plane(char **tokens, t_scene *scene)
 	t_plane		*plane;
 	t_object	*object;
 
-	if (ft_num_tokens(tokens) != 4)
-	{
-		ft_printf("Invalid syntax!");
-		ft_free_all();
-		exit(1);
-	}
-	plane = ft_malloc(sizeof(t_plane));
-	plane->color = parse_color(tokens[3]);
-	plane->normal = vec_norm(parse_vec3(tokens[2]));
-	plane->point = parse_vec3(tokens[1]);
-	object = ft_malloc(sizeof(t_object));
+	if (ft_num_tokens(tokens) < 4 || ft_num_tokens(tokens) > 6)
+		ft_error(scene, "Error: Invalid syntax!");
+	plane = ft_malloc(scene->gc, sizeof(t_plane));
+	if (!plane)
+		ft_error(scene, "Error: Malloc failed!");
+	plane->color = parse_color(tokens[3], scene);
+	plane->normal = vec_norm(parse_vec3(tokens[2], scene));
+	plane->point = parse_vec3(tokens[1], scene);
+	parse_specular(tokens,4,&plane->k_s, &plane->shininess,scene);
+	object = ft_malloc(scene->gc, sizeof(t_object));
+	if (!object)
+		ft_error(scene, "Error: Malloc failed!");
 	object->type = PLANE;
 	object->data = plane;
 	object->next = scene->objects;
@@ -269,19 +140,24 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 	t_cylinder	*cy;
 	t_object	*obj;
 
-	if (ft_num_tokens(tokens) != 6)
-	{
-		ft_printf("Invalid syntax!");
-		ft_free_all();
-		exit(1);
-	}
-	cy = ft_malloc(sizeof(t_cylinder));
-	cy->pos = parse_vec3(tokens[1]);
-	cy->axis = vec_norm(parse_vec3(tokens[2]));
-	cy->radius = atof(tokens[3]) / 2.0;
-	cy->height = atof(tokens[4]);
-	cy->color = parse_color(tokens[5]);
-	obj = ft_malloc(sizeof(t_object));
+	if (ft_num_tokens(tokens) < 6 || ft_num_tokens(tokens) > 8)
+		ft_error(scene, "Error: Invalid syntax!");
+	cy = ft_malloc(scene->gc, sizeof(t_cylinder));
+	if (!cy)
+		ft_error(scene, "Error: Malloc failed!");
+	cy->pos = parse_vec3(tokens[1], scene);
+	cy->axis = vec_norm(parse_vec3(tokens[2], scene));
+	if (!is_valid_num(tokens[3]) || !is_valid_num(tokens[4]))
+		ft_error(scene, "Error: Invalid cylinder dimensions!");
+	cy->radius = ft_atof(tokens[3]) / 2.0;
+	cy->height = ft_atof(tokens[4]);
+	if (cy->radius <= 0 || cy->height <= 0)
+		ft_error(scene, "Error: Cylinder dimensions must be positive!");
+	cy->color = parse_color(tokens[5], scene);
+	parse_specular(tokens,6,&cy->k_s, &cy->shininess,scene);
+	obj = ft_malloc(scene->gc, sizeof(t_object));
+	if (!obj)
+		ft_error(scene, "Error: Malloc failed!");
 	obj->type = CYLINDER;
 	obj->data = cy;
 	obj->next = scene->objects;

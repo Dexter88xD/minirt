@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   test_print_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 19:09:38 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/01 11:29:00 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/07 17:14:34 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "../includes/minirt_bonus.h"
 
 void	print_color(t_color color)
 {
@@ -76,9 +76,9 @@ void	print_scene_data(t_scene *scene)
 	ft_printf("\n Direction: ");
 	print_vec3(scene->camera.dir);
 	ft_printf("\n FOV: %.3f degrees\n\nLIGHT:\n Position: ", scene->camera.fov);
-	print_vec3(scene->lights.pos);
-	ft_printf("\n  Brightness Ratio: %.3f\n  ", scene->lights.ratio);
-	print_color(scene->lights.color);
+	print_vec3(scene->lights->pos);
+	ft_printf("\n  Brightness Ratio: %.3f\n  ", scene->lights->ratio);
+	print_color(scene->lights->color);
 	ft_printf("\n\nOBJECTS:\n");
 	current = scene->objects;
 	while (current)
