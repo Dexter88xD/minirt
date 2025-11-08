@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/01 10:03:51 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/08 10:54:26 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,7 +58,7 @@ void	shade(t_scene *sc, t_hit *rec)
 	else
 	{
 		lambert = fmax(0.0, vec_dot(rec->normal, l));
-		diffuse = color_mul(sc->lights.color, rec->color);
+		diffuse = rec->color;
 		diffuse = color_scale(diffuse, lambert);
 		diffuse = color_scale(diffuse, sc->lights.ratio);
 		rec->color = color_add(ambient, diffuse);

@@ -3,15 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   minirt_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:14:15 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 21:09:50 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MINIRT_H
-# define MINIRT_H
+#ifndef MINIRT_BONUS_H
+# define MINIRT_BONUS_H
 
 # include "libft.h"
 # include "mlx.h"
@@ -24,8 +24,8 @@
 
 # define GIMBAL_LOCK_THRESHOLD 0.999999
 
-# define WIDTH 800
-# define HEIGHT 600
+# define WIDTH 1920
+# define HEIGHT 1440
 
 # define KEY_ESC 65307
 # define EVENT_KEY_PRESS 2
@@ -92,6 +92,8 @@ typedef struct s_hit
 	t_vec3			point;
 	t_vec3			normal;
 	t_color			color;
+	double			k_s;
+	double			shininess;
 	int				type;
 }					t_hit;
 
@@ -115,7 +117,7 @@ typedef struct s_light
 	double			ratio;
 	t_color			color;
 	struct s_light	*next;
-	
+
 }					t_light;
 
 typedef struct s_sphere
@@ -289,7 +291,7 @@ bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 /****************LIGHTING****************/
 
 void				shade(t_scene *sc, t_hit *rec);
-bool				shadowed(t_scene *sc, t_hit *rec, t_vec3 l);
+bool				shadowed(t_scene *sc, t_light *temp, t_hit *rec, t_vec3 l);
 
 /****************RENDERING****************/
 
@@ -300,7 +302,7 @@ void				my_mlx_pixel_put(t_img *data, int x, int y, int color);
 /****************INITIALISATION AND WINDOW MANAGEMENT****************/
 
 t_mlx				*mlx_setup(t_gc_node *gc, int width, int height,
-					const char *title);
+						const char *title);
 void				mlx_display(t_mlx *mlx);
 
 /****************CLEAN-UP & ERRORS****************/

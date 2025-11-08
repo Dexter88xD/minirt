@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   render_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:00 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:05:47 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 21:17:45 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ void	my_mlx_pixel_put(t_img *data, int x, int y, int color)
 {
 	char	*dst;
 
-	// revise how it works
 	dst = data->addr + (y * data->l_len + x * (data->bpp / 8));
 	*(unsigned int *)dst = color;
 }

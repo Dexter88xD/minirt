@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:00 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/30 15:30:44 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/08 20:43:59 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,6 @@ void	my_mlx_pixel_put(t_img *data, int x, int y, int color)
 {
 	char	*dst;
 
-	// revise how it works
 	dst = data->addr + (y * data->l_len + x * (data->bpp / 8));
 	*(unsigned int *)dst = color;
 }

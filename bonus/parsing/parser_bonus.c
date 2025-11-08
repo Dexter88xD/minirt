@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/07 17:21:13 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 21:20:05 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,13 +31,13 @@ void	parse_camera(char **tokens, t_scene *scene)
 void	parse_light(char **tokens, t_scene *scene)
 {
 	t_light	*light;
-	t_light *curr;
+	t_light	*curr;
 
 	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
 		ft_error(scene, "Error: Invalid syntax!");
-	light = ft_malloc(scene->gc,sizeof(t_light));
-	if(!light)
-		ft_error(scene,"Error: Malloc failed!");
+	light = ft_malloc(scene->gc, sizeof(t_light));
+	if (!light)
+		ft_error(scene, "Error: Malloc failed!");
 	light->pos = parse_vec3(tokens[1], scene);
 	if (!is_valid_num(tokens[2]))
 		ft_error(scene, "Error: Invalid brightness!");
@@ -53,7 +53,7 @@ void	parse_light(char **tokens, t_scene *scene)
 		light->color.b = 1;
 	}
 	light->next = NULL;
-	if(!scene->lights)
+	if (!scene->lights)
 		scene->lights = light;
 	else
 	{
@@ -63,24 +63,28 @@ void	parse_light(char **tokens, t_scene *scene)
 		curr->next = light;
 	}
 }
-void parse_specular(char **tokens,int i,double *k_s,double *shininess,t_scene *scene)
+
+// why not pass token[i] and token[i+1] directly and return bool to signal if there is an error to remove the parameter scene
+// since you only need it to print error to comply with norminette restrictions?
+void	parse_specular(char **tokens, int i, double *k_s, double *shininess,
+		t_scene *scene)
 {
 	*k_s = 0.0;
 	*shininess = 0.0;
-	if(tokens[i])
+	if (tokens[i])
 	{
-		if(!is_valid_num(tokens[i]))
-			ft_error(scene,"Error: Invalid specular strength!");
+		if (!is_valid_num(tokens[i]))
+			ft_error(scene, "Error: Invalid specular strength!");
 		*k_s = ft_atof(tokens[i]);
-		if(*k_s < 0.0 || *k_s > 1.0)
-			ft_error(scene,"Error: Specular strength out of range!");
+		if (*k_s < 0.0 || *k_s > 1.0)
+			ft_error(scene, "Error: Specular strength out of range!");
 	}
-	if(tokens[i + 1])
+	if (tokens[i + 1])
 	{
-		if(!is_valid_num(tokens[i + 1]))
-			ft_error(scene,"Error: Invalid shininess!");
+		if (!is_valid_num(tokens[i + 1]))
+			ft_error(scene, "Error: Invalid shininess!");
 		*shininess = ft_atof(tokens[i + 1]);
-		if(*shininess < 1.0 || *shininess > 256.0)
+		if (*shininess < 1.0 || *shininess > 256.0)
 			ft_error(scene, "Error: Shininess out of range!");
 	}
 }
@@ -102,7 +106,8 @@ void	parse_sphere(char **tokens, t_scene *scene)
 	if (sphere->radius <= 0)
 		ft_error(scene, "Error: Sphere diameter must be positive!");
 	sphere->color = parse_color(tokens[3], scene);
-	parse_specular(tokens,4,&sphere->k_s, &sphere->shininess,scene);
+	if (ft_num_tokens(tokens) > 4)
+		parse_specular(tokens, 4, &sphere->k_s, &sphere->shininess, scene);
 	object = ft_malloc(scene->gc, sizeof(t_object));
 	if (!object)
 		ft_error(scene, "Error: Malloc failed!");
@@ -125,7 +130,18 @@ void	parse_plane(char **tokens, t_scene *scene)
 	plane->color = parse_color(tokens[3], scene);
 	plane->normal = vec_norm(parse_vec3(tokens[2], scene));
 	plane->point = parse_vec3(tokens[1], scene);
-	parse_specular(tokens,4,&plane->k_s, &plane->shininess,scene);
+	// you need to check if there is specular light components before calling the function,
+	// otherwise it segfaults
+	// you also need to check if the two components are present both,
+	// which means the line needs to have either 4 or 6
+	// so if there is k_s there must also be the shininess factor,
+	// I added the condition to check the fifth arg
+	// still need to bullet-proof the sixth arg,
+	// because it may segfault if there are 5 arg in the i+1 condition
+	// inside the function parse_specular, (same for sphere and cylinder,
+	// please!).
+	if (ft_num_tokens(tokens) > 4)
+		parse_specular(tokens, 4, &plane->k_s, &plane->shininess, scene);
 	object = ft_malloc(scene->gc, sizeof(t_object));
 	if (!object)
 		ft_error(scene, "Error: Malloc failed!");
@@ -154,7 +170,8 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 	if (cy->radius <= 0 || cy->height <= 0)
 		ft_error(scene, "Error: Cylinder dimensions must be positive!");
 	cy->color = parse_color(tokens[5], scene);
-	parse_specular(tokens,6,&cy->k_s, &cy->shininess,scene);
+	if (ft_num_tokens(tokens) > 6)
+		parse_specular(tokens, 6, &cy->k_s, &cy->shininess, scene);
 	obj = ft_malloc(scene->gc, sizeof(t_object));
 	if (!obj)
 		ft_error(scene, "Error: Malloc failed!");

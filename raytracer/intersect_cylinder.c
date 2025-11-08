@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/28 17:39:24 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/08 10:52:55 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,10 +67,6 @@ static bool	fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 	rec->t = info.t[which];
 	rec->point = info.p[which];
 	rec->normal = info.n[which];
-	/* Ensure the recorded normal faces against the incoming ray for
-		consistent shading (same convention as plane hits). */
-	if (vec_dot(ray.dir, rec->normal) > 0)
-		rec->normal = vec_negate(rec->normal);
 	rec->color = c->color;
 	rec->type = CYLINDER;
 	return (true);

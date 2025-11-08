@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops2_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:21 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:04:18 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 20:35:07 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ t_vec3	vec_negate(t_vec3 v)
 	return (result);
 }
 
-// It is also called magnitude
 double	vec_len(t_vec3 v)
 {
 	double	result;
@@ -46,7 +45,6 @@ t_vec3	vec_norm(t_vec3 v)
 	t_vec3	result;
 	double	magnitude;
 
-	// Check notion for the reason of using 1e-6
 	magnitude = vec_len(v);
 	if (magnitude <= 1e-6)
 	{

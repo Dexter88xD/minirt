@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/04 15:33:45 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 20:32:51 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,11 @@ int	main(int argc, char **argv)
 	initialise_scene_view(&view, &scene);
 	if (parse_scene(file_path, &scene))
 		ft_error(&scene, "Error: Failed to parse scene");
-	else
-		ft_printf("parsing was successful!\n");
-	// print_scene_data(&scene);
 	init_scene(&scene, &view);
 	mlx = mlx_setup(scene.gc, WIDTH, HEIGHT, "MiniRT");
 	if (!mlx)
 		ft_error(&scene, "Failed to initialize MiniLibX");
 	render_scene(&scene, mlx->img, &view);
 	mlx_display(mlx);
-	ft_free_all(&gc);
 	return (0);
 }

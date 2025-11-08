@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_cylinder_bonus.c                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:05:18 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 11:49:55 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,11 +67,9 @@ static bool	fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 	rec->t = info.t[which];
 	rec->point = info.p[which];
 	rec->normal = info.n[which];
-	/* Ensure the recorded normal faces against the incoming ray for
-		consistent shading (same convention as plane hits). */
-	if (vec_dot(ray.dir, rec->normal) > 0)
-		rec->normal = vec_negate(rec->normal);
 	rec->color = c->color;
+	rec->k_s = c->k_s;
+	rec->shininess = c->shininess;
 	rec->type = CYLINDER;
 	return (true);
 }

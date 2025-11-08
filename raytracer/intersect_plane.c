@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:05:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/25 16:32:13 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/08 10:53:22 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,10 +27,7 @@ bool	hit_plane(t_ray ray, t_plane *p, t_hit *rec)
 		return (false);
 	rec->t = t;
 	rec->point = vec_add(ray.orig, vec_scale(ray.dir, t));
-	if (denom > 0)
-		rec->normal = vec_negate(p->normal);
-	else
-		rec->normal = p->normal;
+	rec->normal = p->normal;
 	rec->color = p->color;
 	return (true);
 }

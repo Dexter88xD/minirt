@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:46 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/28 17:37:28 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/08 10:53:42 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,10 +17,6 @@ static void	fill_helper(t_ray ray, t_sphere *sphere, t_hit *rec, double t)
 	rec->t = t;
 	rec->point = vec_add(ray.orig, vec_scale(ray.dir, t));
 	rec->normal = vec_norm(vec_sub(rec->point, sphere->center));
-	/* Ensure the recorded normal faces against the incoming ray for
-		consistent shading (same convention as plane hits). */
-	if (vec_dot(ray.dir, rec->normal) > 0)
-		rec->normal = vec_negate(rec->normal);
 	rec->color = sphere->color;
 	rec->type = SPHERE;
 }

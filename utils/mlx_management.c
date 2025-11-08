@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_management.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:13:02 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/08 14:46:22 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,22 +37,23 @@ t_mlx	*mlx_setup(t_gc_node *gc, int width, int height, const char *title)
 	t_mlx	*mlx;
 	t_img	*img;
 
+	ft_memset(&mlx, 0, sizeof(t_mlx));
 	mlx = ft_malloc(gc, sizeof(t_mlx));
 	if (!mlx)
 		return (NULL);
 	mlx->gc = gc;
 	img = ft_malloc(gc, sizeof(t_img));
 	if (!img)
-		return (free(mlx), NULL);
+		return (ft_free_all(gc), NULL);
 	mlx->mlx = mlx_init();
 	if (!mlx->mlx)
-		return (free(img), free(mlx), NULL);
+		return (ft_free_all(gc), NULL);
 	mlx->win = mlx_new_window(mlx->mlx, width, height, (char *)title);
 	if (!mlx->win)
-		return (free(img), free(mlx), NULL);
+		return (ft_free_all(gc), NULL);
 	img->ptr = mlx_new_image(mlx->mlx, width, height);
 	if (!img->ptr)
-		return (free(img), free(mlx), NULL);
+		return (ft_free_all(gc), NULL);
 	img->addr = mlx_get_data_addr(img->ptr, &img->bpp, &img->l_len, &img->endn);
 	mlx->img = img;
 	mlx_hook(mlx->win, EVENT_DESTROY_NOTIFY, 0, handle_close, mlx);
