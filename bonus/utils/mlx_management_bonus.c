@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:13:21 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/09 17:08:50 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,11 @@ int	handle_close(t_mlx *mlx)
 	if (mlx->win)
 		mlx_destroy_window(mlx->mlx, mlx->win);
 	if (mlx->gc)
+	{
+		mlx_destroy_display(mlx->mlx);
+		free(mlx->mlx);
 		ft_free_all(mlx->gc);
+	}
 	exit(0);
 }
 

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/09 10:58:25 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/09 17:10:46 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@
 
 # define GIMBAL_LOCK_THRESHOLD 0.999999
 
-# define WIDTH 1920
-# define HEIGHT 1440
+// # define WIDTH 1920
+// # define HEIGHT 1440
 
-// # define WIDTH 1280
-// # define HEIGHT 960
+# define WIDTH 1280
+# define HEIGHT 960
 
 # define KEY_ESC 65307
 # define EVENT_KEY_PRESS 2
