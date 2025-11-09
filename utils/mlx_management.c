@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 14:46:22 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/09 10:50:20 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,6 @@ t_mlx	*mlx_setup(t_gc_node *gc, int width, int height, const char *title)
 	t_mlx	*mlx;
 	t_img	*img;
 
-	ft_memset(&mlx, 0, sizeof(t_mlx));
 	mlx = ft_malloc(gc, sizeof(t_mlx));
 	if (!mlx)
 		return (NULL);
