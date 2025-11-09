@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/09 17:10:46 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/09 19:27:30 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -295,6 +295,8 @@ bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 
 void				shade(t_scene *sc, t_hit *rec);
 bool				shadowed(t_scene *sc, t_light *temp, t_hit *rec, t_vec3 l);
+bool				parse_specular(char *k_s_token, char *shininess_token,
+						double *k_s, double *shininess);
 
 /****************RENDERING****************/
 

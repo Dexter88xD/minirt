@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 17:19:56 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/04 17:24:29 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/09 18:42:30 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,12 +78,12 @@ void	validate_color(char **s, t_color *color, t_scene *scene)
 	if (!s || ft_num_tokens(s) != 3)
 	{
 		ft_free_split(s);
-		ft_error(scene, "Error\nInvalid color format!");
+		ft_error(scene, "Error: Invalid color format!");
 	}
 	if (!is_valid_num(s[0]) || !is_valid_num(s[1]) || !is_valid_num(s[2]))
 	{
 		ft_free_split(s);
-		ft_error(scene, "Error\nInvalid number in color!");
+		ft_error(scene, "Error: Invalid number in color!");
 	}
 	color->r = ft_atof(s[0]);
 	color->g = ft_atof(s[1]);
@@ -92,6 +92,6 @@ void	validate_color(char **s, t_color *color, t_scene *scene)
 			&& color->b >= 0 && color->b <= 255))
 	{
 		ft_free_split(s);
-		ft_error(scene, "Error\nColor value out of range!");
+		ft_error(scene, "Error: Color value out of range!");
 	}
 }

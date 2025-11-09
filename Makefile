@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
+#    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/09 09:34:05 by sohamdan         ###   ########.fr        #
+#    Updated: 2025/11/09 19:43:30 by mbouyi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -102,7 +102,7 @@ NAME_BONUS		= minirt_bonus
 
 MATH_SRCS_BONUS		= vec_ops1_bonus.c vec_ops2_bonus.c color_ops_bonus.c
 
-PARSING_SRCS_BONUS	= parser_bonus.c error_bonus.c helper_bonus.c parser_utils_bonus.c
+PARSING_SRCS_BONUS	= parser_bonus.c error_bonus.c helper_bonus.c parser_utils_bonus.c parse_light_bonus.c
 
 RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
 						  intersect_sphere_bonus.c intersect_cylinder_bonus.c \

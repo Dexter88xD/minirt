@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   lighting_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 21:17:33 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/09 18:16:38 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "../includes/minirt_bonus.h"
 
 static bool	block_scene(t_ray ray, t_scene *scene, double l_dist)
 {

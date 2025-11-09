@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 15:11:38 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/08 10:15:10 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/09 18:41:35 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ int	parse_scene(char *file, t_scene *scene)
 	char	*line;
 
 	if (!(check_rt(file)))
-		ft_error(scene, "Error\nInvalid file");
+		ft_error(scene, "Error: Invalid file");
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
-		ft_error(scene, "Error\nCannot open file");
+		ft_error(scene, "Error: Cannot open file");
 	line = get_next_line(fd);
 	while (line)
 	{
@@ -43,7 +43,7 @@ void	parse_line(char *line, t_scene *scene)
 	if (!tokens || !tokens[0])
 	{
 		ft_free_split(tokens);
-		ft_error(scene, "Error\nEmpty line");
+		ft_error(scene, "Error: Empty line");
 	}
 	if (!(ft_strcmp(tokens[0], "A") == 0 || ft_strcmp(tokens[0], "C") == 0
 			|| ft_strcmp(tokens[0], "L") == 0 || ft_strcmp(tokens[0], "sp") == 0
@@ -51,7 +51,7 @@ void	parse_line(char *line, t_scene *scene)
 				"cy") == 0))
 	{
 		ft_free_split(tokens);
-		ft_error(scene, "Error\nInvalid identifier");
+		ft_error(scene, "Error: Invalid identifier");
 	}
 	handle_id(tokens, scene);
 	ft_free_split(tokens);
@@ -74,14 +74,14 @@ t_color	parse_color(char *str, t_scene *scene)
 void	parse_ambient(char **tokens, t_scene *scene)
 {
 	if (scene->ambient.ratio != 0)
-		ft_error(scene, "Error\nDuplicate ambient!");
+		ft_error(scene, "Error: Duplicate ambient!");
 	if (ft_num_tokens(tokens) != 3)
-		ft_error(scene, "Error\nInvalid syntax");
+		ft_error(scene, "Error: Invalid syntax");
 	if (!is_valid_num(tokens[1]))
-		ft_error(scene, "Error\nInvalid ambient ratio!");
+		ft_error(scene, "Error: Invalid ambient ratio!");
 	scene->ambient.ratio = ft_atof(tokens[1]);
 	if (scene->ambient.ratio < 0.0 || scene->ambient.ratio > 1.0)
-		ft_error(scene, "Error\nInvalid ambient ratio!");
+		ft_error(scene, "Error: Invalid ambient ratio!");
 	scene->ambient.color = parse_color(tokens[2], scene);
 }
 
@@ -94,12 +94,12 @@ t_vec3	parse_vec3(char *str, t_scene *scene)
 	if (!s || ft_num_tokens(s) != 3)
 	{
 		ft_free_split(s);
-		ft_error(scene, "Error\nInvalid vector format!");
+		ft_error(scene, "Error: Invalid vector format!");
 	}
 	if (!is_valid_num(s[0]) || !is_valid_num(s[1]) || !is_valid_num(s[2]))
 	{
 		ft_free_split(s);
-		ft_error(scene, "Error\nInvalid number in vector!");
+		ft_error(scene, "Error: Invalid number in vector!");
 	}
 	vec.x = ft_atof(s[0]);
 	vec.y = ft_atof(s[1]);

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   main_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 17:27:37 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/09 18:14:02 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minirt_bonus.h"
+#include "includes/minirt_bonus.h"
 
 static void	initialise_scene_view(t_view *view, t_scene *scene)
 {
