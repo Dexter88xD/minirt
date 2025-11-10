@@ -244,7 +244,7 @@ void				parse_camera(char **tokens, t_scene *scene);
 void				parse_light(char **tokens, t_scene *scene);
 void				parse_sphere(char **tokens, t_scene *scene);
 void				parse_plane(char **tokens, t_scene *scene);
-t_plane 			*init_plane(char **tokens, t_scene *scene);
+t_plane				*init_plane(char **tokens, t_scene *scene);
 void				parse_cylinder(char **tokens, t_scene *scene);
 
 /****************MATH_LIBRARY****************/

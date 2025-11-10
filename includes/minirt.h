@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/09 16:55:04 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 22:18:58 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -270,7 +270,9 @@ t_vec3				get_ray_dir(t_camera *cam, int px, int py, t_view *view);
 /****************INTERSECTIONS****************/
 
 bool				hit_sphere(t_ray ray, t_sphere *s, t_hit *rec);
+// bool 				hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec);
 bool				hit_plane(t_ray ray, t_plane *p, t_hit *rec);
+// bool 				hit_plane(t_ray ray,t_plane *p,t_hit *hit);
 
 int					valid_points(t_info *info);
 void				initialise_info(t_quad *q, t_info *info);
