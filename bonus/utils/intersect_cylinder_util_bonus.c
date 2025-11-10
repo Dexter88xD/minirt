@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_cylinder_util_bonus.c                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/28 17:16:00 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:06:04 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:41:58 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 void	initialise_info(t_quad *q, t_info *info)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/09 19:39:44 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 09:13:17 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 t_sphere	*init_sphere(char **tokens, t_scene *scene)
 {
@@ -31,6 +31,12 @@ t_sphere	*init_sphere(char **tokens, t_scene *scene)
 		if (!parse_specular(tokens[4], tokens[5], &sphere->k_s,
 				&sphere->shininess))
 			ft_error(scene, "Error: Invalid specular parameters!");
+	}
+	else
+	{
+		//added this section to avoid unconditional jump
+		sphere->k_s = 0;
+		sphere->shininess = 0;
 	}
 	return (sphere);
 }
@@ -71,6 +77,12 @@ void	parse_plane(char **tokens, t_scene *scene)
 				&plane->shininess))
 			ft_error(scene, "Error: Invalid specular parameters!");
 	}
+	else
+	{
+		//added this section to avoid unconditional jump
+		plane->k_s = 0;
+		plane->shininess = 0;
+	}
 	object = ft_malloc(scene->gc, sizeof(t_object));
 	if (!object)
 		ft_error(scene, "Error: Malloc failed!");
@@ -100,6 +112,12 @@ t_cylinder	*init_cylinder(char **tokens, t_scene *scene)
 	{
 		if (!parse_specular(tokens[6], tokens[7], &cy->k_s, &cy->shininess))
 			ft_error(scene, "Error: Invalid specular parameters!");
+	}
+	else
+	{
+		//added this section to avoid unconditional jump
+		cy->k_s = 0;
+		cy->shininess = 0;
 	}
 	return (cy);
 }

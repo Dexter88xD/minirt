@@ -6,11 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:21 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 20:35:07 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 08:40:25 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 t_vec3	vec_mul(t_vec3 a, t_vec3 b)
 {

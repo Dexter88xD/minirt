@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   vec_ops1_bonus.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:18 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:04:13 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:40:20 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 t_vec3	vec_add(t_vec3 a, t_vec3 b)
 {

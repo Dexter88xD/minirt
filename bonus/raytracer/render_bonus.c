@@ -6,11 +6,22 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:00 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 21:17:45 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 08:57:46 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
+
+static void	initialise_rec(t_hit *rec)
+{
+	rec->color = (t_color){0, 0, 0};
+	rec->k_s = 0;
+	rec->normal = (t_vec3){0, 0, 0};
+	rec->point = (t_vec3){0, 0, 0};
+	rec->shininess = 0;
+	rec->t = 0;
+	rec->type = 0;
+}
 
 void	my_mlx_pixel_put(t_img *data, int x, int y, int color)
 {
@@ -42,6 +53,7 @@ void	render_scene(t_scene *scene, t_img *img, t_view *view)
 		while (j < view->height)
 		{
 			ray = ray_from_camera(i, j, scene, view);
+			initialise_rec(&rec);
 			if (hit_scene(ray, scene, &rec))
 			{
 				shade(scene, &rec);

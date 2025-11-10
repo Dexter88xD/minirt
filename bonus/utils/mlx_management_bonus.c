@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   mlx_management_bonus.c                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:17:20 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/09 19:41:57 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:42:03 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 int	handle_close(t_mlx *mlx)
 {

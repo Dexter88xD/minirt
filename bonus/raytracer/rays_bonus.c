@@ -3,16 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   rays_bonus.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:52 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/07 17:05:42 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:41:30 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
-// Normalised Device Coordinates (NDC)
 t_vec3	pixel_to_ndc(int px, int py, t_view *view)
 {
 	t_vec3	ndc;

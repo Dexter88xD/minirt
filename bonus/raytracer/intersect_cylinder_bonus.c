@@ -6,11 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 11:49:55 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 08:40:59 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 static void	calculate_sides(t_ray ray, t_cylinder *c, t_info *info)
 {

@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parse_light_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/09 19:39:59 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:49:45 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 void	parse_camera(char **tokens, t_scene *scene)
 {
@@ -70,12 +70,11 @@ void	parse_light(char **tokens, t_scene *scene)
 	add_light(scene, light);
 }
 
-bool	parse_specular(char *k_s_token, char *shininess_token, double *k_s,
-		double *shininess)
+bool	parse_specular(char *k_s_token, char *n_token, double *k_s, double *n)
 {
 	*k_s = 0.0;
-	*shininess = 0.0;
-	if ((k_s_token && !shininess_token) || (!k_s_token && shininess_token))
+	*n = 0.0;
+	if ((k_s_token && !n_token) || (!k_s_token && n_token))
 		return (false);
 	if (k_s_token)
 	{
@@ -85,12 +84,12 @@ bool	parse_specular(char *k_s_token, char *shininess_token, double *k_s,
 		if (*k_s < 0.0 || *k_s > 1.0)
 			return (false);
 	}
-	if (shininess_token)
+	if (n_token)
 	{
-		if (!is_valid_num(shininess_token))
+		if (!is_valid_num(n_token))
 			return (false);
-		*shininess = ft_atof(shininess_token);
-		if (*shininess < 1.0 || *shininess > 256.0)
+		*n = ft_atof(n_token);
+		if (*n < 1.0 || *n > 256.0)
 			return (false);
 	}
 	return (true);

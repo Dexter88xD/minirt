@@ -6,11 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:05:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 11:49:49 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 08:41:04 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 bool	hit_plane(t_ray ray, t_plane *p, t_hit *rec)
 {

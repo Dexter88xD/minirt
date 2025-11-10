@@ -6,11 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:46 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 11:49:41 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 08:57:05 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 static void	fill_helper(t_ray ray, t_sphere *sphere, t_hit *rec, double t)
 {

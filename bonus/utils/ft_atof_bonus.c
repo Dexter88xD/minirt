@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atof_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/21 17:29:43 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/07 17:05:54 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/10 08:41:47 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minirt_bonus.h"
+#include "minirt_bonus.h"
 
 static double	fract_part(char *s, int i)
 {
