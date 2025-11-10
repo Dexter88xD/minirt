@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 08:56:40 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 18:44:28 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -244,6 +244,7 @@ void				parse_camera(char **tokens, t_scene *scene);
 void				parse_light(char **tokens, t_scene *scene);
 void				parse_sphere(char **tokens, t_scene *scene);
 void				parse_plane(char **tokens, t_scene *scene);
+t_plane 			*init_plane(char **tokens, t_scene *scene);
 void				parse_cylinder(char **tokens, t_scene *scene);
 
 /****************MATH_LIBRARY****************/

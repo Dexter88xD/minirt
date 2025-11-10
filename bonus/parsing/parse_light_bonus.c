@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_light_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/10 08:49:45 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/10 18:44:05 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,4 +93,28 @@ bool	parse_specular(char *k_s_token, char *n_token, double *k_s, double *n)
 			return (false);
 	}
 	return (true);
+}
+
+t_plane	*init_plane(char **tokens, t_scene *scene)
+{
+	t_plane	*plane;
+
+	plane = ft_malloc(scene->gc, sizeof(t_plane));
+	if (!plane)
+		ft_error(scene, "Error: Malloc failed!");
+	plane->color = parse_color(tokens[3], scene);
+	plane->normal = vec_norm(parse_vec3(tokens[2], scene));
+	plane->point = parse_vec3(tokens[1], scene);
+	if (ft_num_tokens(tokens) == 6)
+	{
+		if (!parse_specular(tokens[4], tokens[5], &plane->k_s,
+				&plane->shininess))
+			ft_error(scene, "Error: Invalid specular parameters!");
+	}
+	else
+	{
+		plane->k_s = 0;
+		plane->shininess = 0;
+	}
+	return (plane);
 }
