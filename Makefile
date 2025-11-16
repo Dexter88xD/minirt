@@ -6,7 +6,7 @@
 #    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/16 17:54:10 by sohamdan         ###   ########.fr        #
+#    Updated: 2025/11/16 18:12:45 by sohamdan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -86,7 +86,8 @@ PARSING_SRCS	= parser.c error.c helper.c parser_utils.c
 RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
 				  intersect_cylinder.c intersect_plane.c render.c lighting.c
 
-UTILS_SRCS		= intersect_cylinder_util.c mlx_management.c ft_atof.c ft_malloc.c
+UTILS_SRCS		= intersect_cylinder_util.c mlx_management.c ft_atof.c ft_malloc.c \
+				  ft_split_gc.c
 
 HEADER_FILE		= $(addprefix $(INCLUDES_DIR)/, $(INCLUDES_SRCS))
 

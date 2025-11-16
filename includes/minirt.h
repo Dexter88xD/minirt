@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:18:58 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/16 18:25:12 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,12 @@ typedef enum e_obj_type
 }					t_obj_type;
 
 /****************STURCTS****************/
+
+typedef struct s_num
+{
+	int	i;
+	int	j;
+}	t_num;
 
 // coefficients and discriminant for sphere/cylinder intersection.
 typedef struct s_quad
@@ -307,6 +313,7 @@ void				*ft_malloc(t_gc_node *gc, size_t size);
 void				ft_free(t_gc_node *gc, void *ptr);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
-void				ft_free_split(char **split);
+// void				ft_free_split(char **split);
+char	**ft_split_gc(t_scene *scene, char const *s, char c);
 
 #endif
