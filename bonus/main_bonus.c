@@ -6,28 +6,16 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 09:17:45 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/16 17:56:08 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-static void	initialise_scene_view(t_view *view, t_scene *scene)
+static void	initialise_scene_view(t_view *view)
 {
 	view->width = WIDTH;
 	view->height = HEIGHT;
-	view->scale = 0;
-	view->aspect = 0;
-	scene->objects = NULL;
-	scene->lights = NULL;
-	scene->ambient.ratio = 0;
-	scene->ambient.color = (t_color){0, 0, 0};
-	scene->camera.basis.u = (t_vec3){0, 0, 0};
-	scene->camera.basis.v = (t_vec3){0, 0, 0};
-	scene->camera.basis.w = (t_vec3){0, 0, 0};
-	scene->camera.dir = (t_vec3){0, 0, 0};
-	scene->camera.fov = 0;
-	scene->camera.pos = (t_vec3){0, 0, 0};
 }
 
 int	main(int argc, char **argv)
@@ -45,7 +33,8 @@ int	main(int argc, char **argv)
 		ft_error(NULL, "Error: File not found or not .rt file");
 	gc_init(&gc);
 	scene.gc = &gc;
-	initialise_scene_view(&view, &scene);
+	ft_memset(&scene, 0, sizeof(scene));
+	initialise_scene_view(&view);
 	if (parse_scene(file_path, &scene))
 		ft_error(&scene, "Error: Failed to parse scene");
 	init_scene(&scene, &view);

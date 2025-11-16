@@ -6,18 +6,16 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/08 20:32:51 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/16 17:55:51 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-static void	initialise_scene_view(t_view *view, t_scene *scene)
+static void	initialise_scene_view(t_view *view)
 {
 	view->width = WIDTH;
 	view->height = HEIGHT;
-	scene->objects = NULL;
-	scene->ambient.ratio = 0;
 }
 
 int	main(int argc, char **argv)
@@ -34,9 +32,9 @@ int	main(int argc, char **argv)
 	if (!check_rt(file_path))
 		ft_error(NULL, "Error: File not found or not .rt file");
 	gc_init(&gc);
-	memset(&scene, 0, sizeof(scene));
+	ft_memset(&scene, 0, sizeof(scene));
 	scene.gc = &gc;
-	initialise_scene_view(&view, &scene);
+	initialise_scene_view(&view);
 	if (parse_scene(file_path, &scene))
 		ft_error(&scene, "Error: Failed to parse scene");
 	init_scene(&scene, &view);
