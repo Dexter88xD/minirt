@@ -6,7 +6,7 @@
 #    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/16 18:12:45 by sohamdan         ###   ########.fr        #
+#    Updated: 2025/11/17 13:05:15 by sohamdan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -121,7 +121,7 @@ RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
 						  intersect_plane_bonus.c render_bonus.c lighting_bonus.c
 
 UTILS_SRCS_BONUS		= intersect_cylinder_util_bonus.c mlx_management_bonus.c \
-						  ft_atof_bonus.c ft_malloc_bonus.c
+						  ft_atof_bonus.c ft_malloc_bonus.c  ft_split_gc_bonus.c
 
 HEADER_FILE_BONUS		= $(addprefix $(BONUS_DIR)/$(INCLUDES_DIR)/, $(INCLUDES_SRCS_BONUS))
 

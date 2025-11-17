@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:05 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/16 17:56:08 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/17 17:00:25 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ int	main(int argc, char **argv)
 	if (!check_rt(file_path))
 		ft_error(NULL, "Error: File not found or not .rt file");
 	gc_init(&gc);
-	scene.gc = &gc;
 	ft_memset(&scene, 0, sizeof(scene));
+	scene.gc = &gc;
 	initialise_scene_view(&view);
 	if (parse_scene(file_path, &scene))
 		ft_error(&scene, "Error: Failed to parse scene");

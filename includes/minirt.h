@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/16 18:25:12 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/17 13:05:58 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,9 +38,9 @@
 
 typedef enum e_obj_type
 {
-	SPHERE,
-	PLANE,
-	CYLINDER
+	SPHERE = 1,
+	PLANE = 2,
+	CYLINDER = 3
 }					t_obj_type;
 
 /****************STURCTS****************/

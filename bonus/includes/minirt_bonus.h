@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt_bonus.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 18:44:28 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/17 14:48:23 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@
 
 # define GIMBAL_LOCK_THRESHOLD 0.999999
 
-// # define WIDTH 1920
-// # define HEIGHT 1440
+# define WIDTH 1920
+# define HEIGHT 1440
 
-# define WIDTH 1280
-# define HEIGHT 960
+// # define WIDTH 1280
+// # define HEIGHT 960
 
 # define KEY_ESC 65307
 # define EVENT_KEY_PRESS 2
@@ -44,6 +44,12 @@ typedef enum e_obj_type
 }					t_obj_type;
 
 /****************STURCTS****************/
+
+typedef struct s_num
+{
+	int	i;
+	int	j;
+}	t_num;
 
 // coefficients and discriminant for sphere/cylinder intersection.
 typedef struct s_quad
@@ -318,6 +324,8 @@ void				*ft_malloc(t_gc_node *gc, size_t size);
 void				ft_free(t_gc_node *gc, void *ptr);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
-void				ft_free_split(char **split);
+// void				ft_free_split(char **split);
+char	**ft_split_gc(t_scene *scene, char const *s, char c);
+
 
 #endif

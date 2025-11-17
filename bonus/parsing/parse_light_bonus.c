@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parse_light_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/10 18:44:05 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/17 14:51:27 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,9 @@ void	parse_light(char **tokens, t_scene *scene)
 {
 	t_light	*light;
 
-	if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
+	//should be exactly 4 arguments	because this is the bonus
+	// if (ft_num_tokens(tokens) < 3 || ft_num_tokens(tokens) > 4)
+	if (ft_num_tokens(tokens) != 4) // I replaced it with this one!
 		ft_error(scene, "Error: Invalid syntax!");
 	light = ft_malloc(scene->gc, sizeof(t_light));
 	if (!light)
@@ -58,14 +60,15 @@ void	parse_light(char **tokens, t_scene *scene)
 	light->ratio = ft_atof(tokens[2]);
 	if (light->ratio < 0.0 || light->ratio > 1.0)
 		ft_error(scene, "Error: Light brightness out of range!");
-	if (tokens[3])
-		light->color = parse_color(tokens[3], scene);
-	else
-	{
-		light->color.r = 1;
-		light->color.g = 1;
-		light->color.b = 1;
-	}
+	light->color = parse_color(tokens[3], scene);	
+	// if (tokens[3])
+	// 	light->color = parse_color(tokens[3], scene);
+	// else
+	// {
+	// 	light->color.r = 1;
+	// 	light->color.g = 1;
+	// 	light->color.b = 1;
+	// }
 	light->next = NULL;
 	add_light(scene, light);
 }
