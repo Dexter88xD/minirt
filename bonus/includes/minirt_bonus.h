@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/17 14:48:23 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 11:52:15 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,11 +24,11 @@
 
 # define GIMBAL_LOCK_THRESHOLD 0.999999
 
-# define WIDTH 1920
-# define HEIGHT 1440
+// # define WIDTH 1920
+// # define HEIGHT 1440
 
-// # define WIDTH 1280
-// # define HEIGHT 960
+# define WIDTH 1280
+# define HEIGHT 960
 
 # define KEY_ESC 65307
 # define EVENT_KEY_PRESS 2
@@ -252,6 +252,8 @@ void				parse_sphere(char **tokens, t_scene *scene);
 void				parse_plane(char **tokens, t_scene *scene);
 t_plane				*init_plane(char **tokens, t_scene *scene);
 void				parse_cylinder(char **tokens, t_scene *scene);
+
+bool	check_range(t_vec3 vec); //to check range of vectors
 
 /****************MATH_LIBRARY****************/
 

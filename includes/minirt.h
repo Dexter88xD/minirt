@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/17 13:05:58 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 10:45:47 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -241,6 +241,8 @@ void				parse_light(char **tokens, t_scene *scene);
 void				parse_sphere(char **tokens, t_scene *scene);
 void				parse_plane(char **tokens, t_scene *scene);
 void				parse_cylinder(char **tokens, t_scene *scene);
+
+bool	check_range(t_vec3 vec); //to check range of vectors
 
 /****************MATH_LIBRARY****************/
 

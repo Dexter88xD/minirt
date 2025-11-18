@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:43 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/31 14:54:40 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 11:50:36 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ void	set_camera_basis(t_camera *camera)
 	t_vec3	up;
 	double	check;
 
-	forward = vec_norm(camera->dir);
+	forward = camera->dir;
 	camera->basis.w = vec_negate(forward);
 	up.x = 0;
 	up.y = 1;

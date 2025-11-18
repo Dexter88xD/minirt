@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/10 18:43:54 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/18 10:42:35 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,12 @@ t_cylinder	*init_cylinder(char **tokens, t_scene *scene)
 	if (!cy)
 		ft_error(scene, "Error: Malloc failed!");
 	cy->pos = parse_vec3(tokens[1], scene);
-	cy->axis = vec_norm(parse_vec3(tokens[2], scene));
+	//<changes made>
+	cy->axis = parse_vec3(tokens[2], scene);
+	if (!check_range(cy->axis))
+		ft_error(scene, "Error: Invalid vector range!");
+	// cy->axis = vec_norm(parse_vec3(tokens[2], scene));
+	//<end of changes made>
 	if (!is_valid_num(tokens[3]) || !is_valid_num(tokens[4]))
 		ft_error(scene, "Error: Invalid cylinder dimensions!");
 	cy->radius = ft_atof(tokens[3]) / 2.0;

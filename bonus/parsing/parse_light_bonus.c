@@ -6,11 +6,19 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/17 14:51:27 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 10:44:19 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
+
+//Function to check the validity of the normalised vactor if it's in [-1, 1]
+bool	check_range(t_vec3 vec)
+{
+	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1 || vec.z > 1)
+		return (false);
+	return (true);
+}
 
 void	parse_camera(char **tokens, t_scene *scene)
 {
@@ -19,13 +27,19 @@ void	parse_camera(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 4)
 		ft_error(scene, "Error: Invalid syntax!");
 	scene->camera.pos = parse_vec3(tokens[1], scene);
+	// scene->camera.dir = parse_vec3(tokens[2], scene);
+	//<changes made>
 	scene->camera.dir = parse_vec3(tokens[2], scene);
+	if (!check_range(scene->camera.dir))
+		ft_error(scene, "Error: Invalid vector range!");
+	//<end of changes made>
 	if (!is_valid_num(tokens[3]))
 		ft_error(scene, "Error: Invalid FOV!");
 	scene->camera.fov = ft_atof(tokens[3]);
 	if (scene->camera.fov < 0 || scene->camera.fov > 180)
 		ft_error(scene, "Error: Invalid FOV range!");
-	scene->camera.dir = vec_norm(scene->camera.dir);
+	//<No need to normalise the input because the input is already normalised>	
+	// scene->camera.dir = vec_norm(scene->camera.dir);
 }
 
 void	add_light(t_scene *scene, t_light *light)
@@ -106,7 +120,12 @@ t_plane	*init_plane(char **tokens, t_scene *scene)
 	if (!plane)
 		ft_error(scene, "Error: Malloc failed!");
 	plane->color = parse_color(tokens[3], scene);
-	plane->normal = vec_norm(parse_vec3(tokens[2], scene));
+	//<changes made>
+	plane->normal = parse_vec3(tokens[2], scene);
+	if (!check_range(plane->normal))
+		ft_error(scene, "Error: Invalid vector range!");
+	// plane->normal = vec_norm(parse_vec3(tokens[2], scene));
+	//<end of changes made>
 	plane->point = parse_vec3(tokens[1], scene);
 	if (ft_num_tokens(tokens) == 6)
 	{
