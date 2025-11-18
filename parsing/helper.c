@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   helper.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 17:19:56 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/16 18:15:34 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 12:43:15 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,22 +76,13 @@ int	ft_num_tokens(char **token)
 void	validate_color(char **s, t_color *color, t_scene *scene)
 {
 	if (!s || ft_num_tokens(s) != 3)
-	{
-		// ft_free_split(s);
 		ft_error(scene, "Error: Invalid color format!");
-	}
 	if (!is_valid_num(s[0]) || !is_valid_num(s[1]) || !is_valid_num(s[2]))
-	{
-		// ft_free_split(s);
 		ft_error(scene, "Error: Invalid number in color!");
-	}
 	color->r = ft_atof(s[0]);
 	color->g = ft_atof(s[1]);
 	color->b = ft_atof(s[2]);
 	if (!(color->r >= 0 && color->r <= 255 && color->g >= 0 && color->g <= 255
 			&& color->b >= 0 && color->b <= 255))
-	{
-		// ft_free_split(s);
 		ft_error(scene, "Error: Color value out of range!");
-	}
 }

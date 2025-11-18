@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/18 10:45:47 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/18 13:06:29 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -242,7 +242,7 @@ void				parse_sphere(char **tokens, t_scene *scene);
 void				parse_plane(char **tokens, t_scene *scene);
 void				parse_cylinder(char **tokens, t_scene *scene);
 
-bool	check_range(t_vec3 vec); //to check range of vectors
+void				check_range(t_vec3 vec,t_scene *scene);
 
 /****************MATH_LIBRARY****************/
 
@@ -315,7 +315,6 @@ void				*ft_malloc(t_gc_node *gc, size_t size);
 void				ft_free(t_gc_node *gc, void *ptr);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
-// void				ft_free_split(char **split);
-char	**ft_split_gc(t_scene *scene, char const *s, char c);
+char				**ft_split_gc(t_scene *scene, char const *s, char c);
 
 #endif
