@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_utils_bonus.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 15:11:38 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/18 12:49:37 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 19:10:29 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,9 @@ int	parse_scene(char *file, t_scene *scene)
 	int		fd;
 	char	*line;
 
-	if (!(check_rt(file)))
-		ft_error(scene, "Error: Invalid file");
+	// Why do we need to check here?!
+	// if (!(check_rt(file)))
+	// 	ft_error(scene, "Error: Invalid file");
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 		ft_error(scene, "Error: Cannot open file");
@@ -46,10 +47,13 @@ void	parse_line(char *line, t_scene *scene)
 	free(line);
 	if (!tokens || !tokens[0])
 		ft_error(scene, "Error: Empty line");
-	if (!(ft_strcmp(tokens[0], "A") == 0 || ft_strcmp(tokens[0], "C") == 0
-			|| ft_strcmp(tokens[0], "L") == 0 || ft_strcmp(tokens[0], "sp") == 0
-			|| ft_strcmp(tokens[0], "pl") == 0 || ft_strcmp(tokens[0],
-				"cy") == 0))
+	if (!(ft_strcmp(tokens[0], "A") == 0
+		|| ft_strcmp(tokens[0], "C") == 0
+		|| ft_strcmp(tokens[0], "L") == 0
+		|| ft_strcmp(tokens[0], "sp") == 0
+		|| ft_strcmp(tokens[0], "pl") == 0
+		|| ft_strcmp(tokens[0], "cy") == 0
+		))
 		ft_error(scene, "Error: Invalid identifier");
 	handle_id(tokens, scene);
 }
