@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_sphere.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:46 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:22:24 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:55 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ static void	fill_helper(t_ray ray, t_sphere *sphere, t_hit *rec, double t)
 	rec->point = vec_add(ray.orig, vec_scale(ray.dir, t));
 	rec->normal = vec_norm(vec_sub(rec->point, sphere->center));
 	rec->color = sphere->color;
-	rec->type = SPHERE;
 }
 
 static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)
@@ -92,6 +91,5 @@ bool	hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec)
 // 	if (vec_dot(ray.dir, rec->normal) > 0)
 // 		rec->normal = vec_negate(rec->normal);
 // 	rec->color = sphere->color;
-// 	rec->type = SPHERE;
 // 	return (true);
 // }

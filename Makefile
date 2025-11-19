@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
+#    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/18 14:13:29 by mbouyi           ###   ########.fr        #
+#    Updated: 2025/11/19 11:48:00 by sohamdan         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,8 +47,8 @@ CFLAGS      = -Wall -Wextra -Werror -g -I $(MINILIB) -I $(LIBFT)
 
 CFLAGS_MAIN = $(CFLAGS) -I $(INCLUDES_DIR)
 
-# LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
-LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
+LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
+# LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 
 RM			= rm -rf
 
@@ -58,8 +58,8 @@ RM			= rm -rf
 
 LIBFT			= ./libft
 
-# MINILIB			= /usr/include/minilibx-linux/
-MINILIB		= ./minilibx_opengl_20191021
+MINILIB			= /usr/include/minilibx-linux/
+# MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 

@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 11:03:42 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 08:40:59 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:29 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,7 +70,6 @@ static bool	fill_hit(t_ray ray, t_cylinder *c, t_hit *rec, t_quad *q)
 	rec->color = c->color;
 	rec->k_s = c->k_s;
 	rec->shininess = c->shininess;
-	rec->type = CYLINDER;
 	return (true);
 }
 

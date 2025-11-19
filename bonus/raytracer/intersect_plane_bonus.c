@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:05:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 08:41:04 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:26 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,5 @@ bool	hit_plane(t_ray ray, t_plane *p, t_hit *rec)
 	rec->color = p->color;
 	rec->k_s = p->k_s;
 	rec->shininess = p->shininess;
-	rec->type = PLANE;
 	return (true);
 }

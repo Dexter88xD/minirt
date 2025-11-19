@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/18 13:03:07 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 15:34:18 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@ void	check_range(t_vec3 vec,t_scene *scene)
 		|| vec.z > 1)
 		ft_error(scene,"Error: Invalid vector range!");
 	if (vec.x == 0 && vec.y == 0 && vec.z == 0)
-		ft_error(scene, "Error: Camera has no direction!");
+		ft_error(scene, "Error: Vector cannot be (0,0,0)!");
+	// We need to check if the vector is normalised
+	// if (fabs(vec_len(vec) - 1) > 1e-6)
+	// 	ft_error(scene, "Error: Vector is not normalised!");
 }
 
 void	parse_camera(char **tokens, t_scene *scene)

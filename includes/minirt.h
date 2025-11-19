@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minirt.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/18 13:06:29 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:39 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,7 +101,6 @@ typedef struct s_hit
 	t_vec3			point;
 	t_vec3			normal;
 	t_color			color;
-	int				type;
 }					t_hit;
 
 typedef struct s_view
@@ -211,15 +210,6 @@ typedef struct s_hit_info
 	bool			valid[4];
 }					t_info;
 
-/****************PRINT TEST****************/
-
-void				print_color(t_color color);
-void				print_vec3(t_vec3 vec);
-void				print_sphere(t_sphere *sphere);
-void				print_plane(t_plane *plane);
-void				print_cylinder(t_cylinder *cylinder);
-void				print_scene_data(t_scene *scene);
-
 /****************PARSING****************/
 
 int					check_rt(char *str);
@@ -277,17 +267,15 @@ t_vec3				get_ray_dir(t_camera *cam, int px, int py, t_view *view);
 
 /****************INTERSECTIONS****************/
 
-bool				hit_sphere(t_ray ray, t_sphere *s, t_hit *rec);
-// bool 				hit_sphere(t_ray ray, t_sphere *sphere, t_hit *rec);
-bool				hit_plane(t_ray ray, t_plane *p, t_hit *rec);
-// bool 				hit_plane(t_ray ray,t_plane *p,t_hit *hit);
-
 int					valid_points(t_info *info);
+
 void				initialise_info(t_quad *q, t_info *info);
 void				valid_height(t_cylinder *c, t_info *f, int i, double y);
 void				caps_helper(t_ray ray, t_cylinder *c, t_info *f, t_caps *p);
-bool				hit_cylinder(t_ray ray, t_cylinder *c, t_hit *rec);
 
+bool				hit_cylinder(t_ray ray, t_cylinder *c, t_hit *rec);
+bool				hit_sphere(t_ray ray, t_sphere *s, t_hit *rec);
+bool				hit_plane(t_ray ray, t_plane *p, t_hit *rec);
 bool				hit_object(t_ray ray, t_object *obj, t_hit *rec);
 bool				hit_scene(t_ray ray, t_scene *scene, t_hit *rec);
 
@@ -304,15 +292,13 @@ void				my_mlx_pixel_put(t_img *data, int x, int y, int color);
 
 /****************INITIALISATION AND WINDOW MANAGEMENT****************/
 
-t_mlx				*mlx_setup(t_gc_node *gc, int width, int height,
-						const char *title);
+t_mlx				*mlx_setup(t_gc_node *gc, int w, int h, const char *title);
 void				mlx_display(t_mlx *mlx);
 
 /****************CLEAN-UP & ERRORS****************/
 
 void				gc_init(t_gc_node *gc);
 void				*ft_malloc(t_gc_node *gc, size_t size);
-void				ft_free(t_gc_node *gc, void *ptr);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
 char				**ft_split_gc(t_scene *scene, char const *s, char c);

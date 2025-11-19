@@ -6,13 +6,12 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:52 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/10/31 14:15:23 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 13:05:32 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt.h"
 
-// Normalised Device Coordinates (NDC)
 t_vec3	pixel_to_ndc(int px, int py, t_view *view)
 {
 	t_vec3	ndc;

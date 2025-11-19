@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/25 16:18:47 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/10 08:41:51 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 13:06:16 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,32 +35,6 @@ void	*ft_malloc(t_gc_node *gc, size_t size)
 	node->next = gc->head;
 	gc->head = node;
 	return (ptr);
-}
-
-void	ft_free(t_gc_node *gc, void *ptr)
-{
-	t_gc	*curr;
-	t_gc	*prev;
-
-	if (!ptr)
-		return ;
-	curr = gc->head;
-	prev = NULL;
-	while (curr)
-	{
-		if (curr->ptr == ptr)
-		{
-			if (prev)
-				prev->next = curr->next;
-			else
-				gc->head = curr->next;
-			free(curr->ptr);
-			free(curr);
-			return ;
-		}
-		prev = curr;
-		curr = curr->next;
-	}
 }
 
 void	ft_free_all(t_gc_node *gc)
