@@ -6,22 +6,20 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/19 21:28:51 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 22:55:49 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-void	check_range(t_vec3 vec,t_scene *scene)
+void    check_range(t_vec3 vec, t_scene *scene)
 {
-	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1
-		|| vec.z > 1)
-		ft_error(scene,"Error: Invalid vector range!");
-	if (vec.x == 0 && vec.y == 0 && vec.z == 0)
-		ft_error(scene, "Error: Vector cannot be (0,0,0)!");
-	// We need to check if the vector is normalised
-	// if (fabs(vec_len(vec) - 1) > 1e-6)
-	// 	ft_error(scene, "Error: Vector is not normalised!");
+    if (vec.x < -1 || vec.x > 1
+        || vec.y < -1 || vec.y > 1
+        || vec.z < -1 || vec.z > 1)
+        ft_error(scene, "Error: Invalid vector range!");
+    if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
+        ft_error(scene, "Error: Vector cannot be (0,0,0)!");
 }
 
 void	parse_camera(char **tokens, t_scene *scene)

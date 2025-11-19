@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:43 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/19 21:19:20 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 22:26:25 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ void	init_scene(t_scene *scene, t_view *view)
 
 	fov = scene->camera.fov * (M_PI / 180.0);
 	view->aspect = (double)view->width / (double)view->height;
-	view->scale = tan(fov / 2);
+	view->scale = tan(fov / 2.0);
 	set_camera_basis(&scene->camera);
 }
 

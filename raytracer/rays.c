@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:52 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/19 13:05:32 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 22:26:33 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,8 @@ t_vec3	pixel_to_ndc(int px, int py, t_view *view)
 {
 	t_vec3	ndc;
 
-	ndc.x = (2 * (px + 0.5) / view->width - 1) * view->aspect * view->scale;
-	ndc.y = (1 - 2 * (py + 0.5) / view->height) * view->scale;
+	ndc.x = (2 * (px + 0.5) / view->width - 1)* view->scale;
+	ndc.y = (1 - 2 * (py + 0.5) / view->height) * view->scale / view->aspect;
 	ndc.z = 0;
 	return (ndc);
 }
