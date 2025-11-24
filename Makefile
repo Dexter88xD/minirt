@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/19 11:48:00 by sohamdan         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 # This is the brain of the whole operation.
 # Let's get this ship going!
 
@@ -146,11 +134,11 @@ all: $(NAME)
 bonus: $(NAME_BONUS)
 
 $(NAME): $(OBJECTS) $(LIBFT)/libft.a
-	@$(CC) -o $(NAME) $(OBJECTS) $(LIB_FLAGS)
+	@$(CC) $(CFLAGS_MAIN) $(OBJECTS) $(LIB_FLAGS) -o $(NAME)
 	@echo "$(BOLD_GREEN)Executable ready!$(RESET)"
 
 $(NAME_BONUS): $(OBJECTS_BONUS) $(LIBFT)/libft.a
-	@$(CC) -o $(NAME_BONUS) $(OBJECTS_BONUS) $(LIB_FLAGS)
+	@$(CC) $(CFLAGS_BONUS) $(OBJECTS_BONUS) $(LIB_FLAGS) -o $(NAME_BONUS)
 	@echo "$(BOLD_GREEN)Bonus executable ready!$(RESET)"
 
 $(OBJ_DIR)/%.o: %.c $(HEADER_FILE)
