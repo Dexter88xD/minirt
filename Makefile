@@ -6,7 +6,7 @@
 #    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/18 14:13:29 by mbouyi           ###   ########.fr        #
+#    Updated: 2025/11/19 00:51:46 by mbouyi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -47,8 +47,8 @@ CFLAGS      = -Wall -Wextra -Werror -g -I $(MINILIB) -I $(LIBFT)
 
 CFLAGS_MAIN = $(CFLAGS) -I $(INCLUDES_DIR)
 
-# LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
-LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
+LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
+# LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 
 RM			= rm -rf
 
@@ -58,8 +58,8 @@ RM			= rm -rf
 
 LIBFT			= ./libft
 
-# MINILIB			= /usr/include/minilibx-linux/
-MINILIB		= ./minilibx_opengl_20191021
+MINILIB			= /usr/include/minilibx-linux/
+# MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 
@@ -89,7 +89,7 @@ RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
 				  intersect_cylinder.c intersect_plane.c render.c lighting.c
 
 UTILS_SRCS		= intersect_cylinder_util.c mlx_management.c ft_atof.c ft_malloc.c \
-				  ft_split_gc.c
+				  ft_split_gc.c ft_strtrim_gc.c
 
 HEADER_FILE		= $(addprefix $(INCLUDES_DIR)/, $(INCLUDES_SRCS))
 
@@ -123,7 +123,7 @@ RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
 						  intersect_plane_bonus.c render_bonus.c lighting_bonus.c
 
 UTILS_SRCS_BONUS		= intersect_cylinder_util_bonus.c mlx_management_bonus.c \
-						  ft_atof_bonus.c ft_malloc_bonus.c  ft_split_gc_bonus.c
+						  ft_atof_bonus.c ft_malloc_bonus.c  ft_split_gc_bonus.c ft_strtrim_gc_bonus.c
 
 HEADER_FILE_BONUS		= $(addprefix $(BONUS_DIR)/$(INCLUDES_DIR)/, $(INCLUDES_SRCS_BONUS))
 

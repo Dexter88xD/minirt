@@ -1,0 +1,53 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim_gc.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2025/11/18 23:58:57 by mbouyi            #+#    #+#             */
+/*   Updated: 2025/11/19 00:05:23 by mbouyi           ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minirt.h"
+
+static int	compizz(const char c, const char *s)
+{
+	size_t	i;
+
+	i = 0;
+	while (s[i] != '\0')
+	{
+		if (c == s[i])
+			return (1);
+		i++;
+	}
+	return (0);
+}
+
+char	*ft_strtrim_gc(t_scene *scene, char const *s1, char const *set)
+{
+	char	*trim;
+	int		len;
+	int		end;
+	int		start;
+
+	if (s1 == NULL || set == NULL)
+		return (NULL);
+	start = 0;
+	end = (int)ft_strlen(s1) - 1;
+	while (compizz(s1[start], set) == 1 && s1[start])
+		start++;
+	while (compizz(s1[end], set) == 1 && s1[start])
+		end--;
+	len = end - start + 1;
+	trim = (char *)ft_malloc(scene->gc,(len + 1) * sizeof(char));
+	if (trim == NULL)
+		return (NULL);
+	len = 0;
+	while (start < end + 1)
+		trim[len++] = s1[start++];
+	trim[len] = '\0';
+	return (trim);
+}

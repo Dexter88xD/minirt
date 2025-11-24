@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:30 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/18 13:06:29 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 00:07:07 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -316,5 +316,6 @@ void				ft_free(t_gc_node *gc, void *ptr);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
 char				**ft_split_gc(t_scene *scene, char const *s, char c);
+char				*ft_strtrim_gc(t_scene *scene, char const *s1, char const *set);
 
 #endif

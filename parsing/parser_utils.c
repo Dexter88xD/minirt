@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 17:21:50 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/18 12:42:25 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 00:26:28 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,13 @@ int	parse_scene(char *file, t_scene *scene)
 void	parse_line(char *line, t_scene *scene)
 {
 	char	**tokens;
+	char	*trim;
 
-	tokens = ft_split_gc(scene, line, ' ');
+	trim = ft_strtrim_gc(scene, line, " \t\n\r");
 	free(line);
+	if(!trim || !trim[0])
+		return ;
+	tokens = ft_split_gc(scene, trim, ' ');
 	if (!tokens || !tokens[0])
 		ft_error(scene, "Error: Empty line");
 	if (!(ft_strcmp(tokens[0], "A") == 0 || ft_strcmp(tokens[0], "C") == 0
