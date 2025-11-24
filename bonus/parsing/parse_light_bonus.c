@@ -3,22 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   parse_light_bonus.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/18 13:04:50 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/19 22:55:49 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-void	check_range(t_vec3 vec,t_scene *scene)
+void    check_range(t_vec3 vec, t_scene *scene)
 {
-	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1
-		|| vec.z > 1)
-		ft_error(scene,"Error: Invalid vector range!");
-	if (vec.x == 0 && vec.y == 0 && vec.z == 0)
-		ft_error(scene, "Error: Camera has no direction!");
+    if (vec.x < -1 || vec.x > 1
+        || vec.y < -1 || vec.y > 1
+        || vec.z < -1 || vec.z > 1)
+        ft_error(scene, "Error: Invalid vector range!");
+    if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
+        ft_error(scene, "Error: Vector cannot be (0,0,0)!");
 }
 
 void	parse_camera(char **tokens, t_scene *scene)
@@ -30,6 +31,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 	scene->camera.pos = parse_vec3(tokens[1], scene);
 	scene->camera.dir = parse_vec3(tokens[2], scene);
 	check_range(scene->camera.dir,scene);
+	scene->camera.dir = vec_norm(scene->camera.dir);
 	if (!is_valid_num(tokens[3]))
 		ft_error(scene, "Error: Invalid FOV!");
 	scene->camera.fov = ft_atof(tokens[3]);
@@ -107,6 +109,7 @@ t_plane	*init_plane(char **tokens, t_scene *scene)
 	plane->color = parse_color(tokens[3], scene);
 	plane->normal = parse_vec3(tokens[2], scene);
 	check_range(plane->normal,scene);
+	plane->normal = vec_norm(plane->normal);
 	plane->point = parse_vec3(tokens[1], scene);
 	if (ft_num_tokens(tokens) == 6)
 	{

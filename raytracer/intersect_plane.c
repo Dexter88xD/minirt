@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   intersect_plane.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
+/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/23 16:05:10 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 22:22:30 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/20 22:31:39 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,6 +47,5 @@ bool	hit_plane(t_ray ray, t_plane *p, t_hit *rec)
 // 	hit->point = vec_add(ray.orig, vec_scale(ray.dir, t));
 // 	hit->normal = vec_norm(p->normal);
 // 	hit->color = p->color;
-// 	hit->type = PLANE;
 // 	return (true);
 // }

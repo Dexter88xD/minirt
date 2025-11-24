@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:46 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/10 08:57:05 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:22 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ static void	fill_helper(t_ray ray, t_sphere *sphere, t_hit *rec, double t)
 	rec->color = sphere->color;
 	rec->k_s = sphere->k_s;
 	rec->shininess = sphere->shininess;
-	rec->type = SPHERE;
 }
 
 static bool	fill_hit(t_ray ray, t_sphere *sphere, t_hit *rec, t_quad *q)

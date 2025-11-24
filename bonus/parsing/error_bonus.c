@@ -6,23 +6,11 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/07 15:09:34 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/10 08:40:32 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 19:02:31 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
-
-void	ft_free_split(char **split)
-{
-	int	i;
-
-	if (!split)
-		return ;
-	i = 0;
-	while (split[i])
-		free(split[i++]);
-	free(split);
-}
 
 int	is_valid_num(char *str)
 {

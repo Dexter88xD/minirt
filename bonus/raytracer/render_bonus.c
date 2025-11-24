@@ -6,7 +6,7 @@
 /*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:00 by sohamdan          #+#    #+#             */
-/*   Updated: 2025/11/17 14:51:04 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/19 15:41:17 by sohamdan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,6 @@ static void	initialise_rec(t_hit *rec)
 	rec->point = (t_vec3){0, 0, 0};
 	rec->shininess = 0;
 	rec->t = 0;
-	rec->type = 0;
 }
 
 void	my_mlx_pixel_put(t_img *data, int x, int y, int color)
