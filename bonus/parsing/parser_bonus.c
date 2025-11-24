@@ -83,7 +83,7 @@ t_cylinder	*init_cylinder(char **tokens, t_scene *scene)
 		ft_error(scene, "Error: Malloc failed!");
 	cy->pos = parse_vec3(tokens[1], scene);
 	cy->axis = parse_vec3(tokens[2], scene);
-	check_range(cy->axis,scene);
+	check_range(cy->axis, scene);
 	cy->axis = vec_norm(cy->axis);
 	if (!is_valid_num(tokens[3]) || !is_valid_num(tokens[4]))
 		ft_error(scene, "Error: Invalid cylinder dimensions!");

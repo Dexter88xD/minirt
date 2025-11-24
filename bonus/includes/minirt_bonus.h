@@ -47,9 +47,9 @@ typedef enum e_obj_type
 
 typedef struct s_num
 {
-	int	i;
-	int	j;
-}	t_num;
+	int				i;
+	int				j;
+}					t_num;
 
 // coefficients and discriminant for sphere/cylinder intersection.
 typedef struct s_quad
@@ -246,7 +246,7 @@ t_sphere			*init_sphere(char **tokens, t_scene *scene);
 t_plane				*init_plane(char **tokens, t_scene *scene);
 t_cylinder			*init_cylinder(char **tokens, t_scene *scene);
 
-void				check_range(t_vec3 vec,t_scene *scene);
+void				check_range(t_vec3 vec, t_scene *scene);
 
 /****************MATH_LIBRARY****************/
 
@@ -318,6 +318,7 @@ void				*ft_malloc(t_gc_node *gc, size_t size);
 void				ft_free_all(t_gc_node *gc);
 void				ft_error(t_scene *sc, char *msg);
 char				**ft_split_gc(t_scene *scene, char const *s, char c);
-char				*ft_strtrim_gc(t_scene *scene, char const *s1, char const *set);
+char				*ft_strtrim_gc(t_scene *scene, char const *s1,
+						char const *set);
 
 #endif

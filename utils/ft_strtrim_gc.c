@@ -42,7 +42,7 @@ char	*ft_strtrim_gc(t_scene *scene, char const *s1, char const *set)
 	while (compizz(s1[end], set) == 1 && s1[start])
 		end--;
 	len = end - start + 1;
-	trim = (char *)ft_malloc(scene->gc,(len + 1) * sizeof(char));
+	trim = (char *)ft_malloc(scene->gc, (len + 1) * sizeof(char));
 	if (trim == NULL)
 		return (NULL);
 	len = 0;

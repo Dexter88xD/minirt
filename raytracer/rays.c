@@ -16,7 +16,7 @@ t_vec3	pixel_to_ndc(int px, int py, t_view *view)
 {
 	t_vec3	ndc;
 
-	ndc.x = (2 * (px + 0.5) / view->width - 1)* view->scale;
+	ndc.x = (2 * (px + 0.5) / view->width - 1) * view->scale;
 	ndc.y = (1 - 2 * (py + 0.5) / view->height) * view->scale / view->aspect;
 	ndc.z = 0;
 	return (ndc);

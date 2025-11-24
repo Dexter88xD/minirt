@@ -12,14 +12,13 @@
 
 #include "minirt.h"
 
-void    check_range(t_vec3 vec, t_scene *scene)
+void	check_range(t_vec3 vec, t_scene *scene)
 {
-    if (vec.x < -1 || vec.x > 1
-        || vec.y < -1 || vec.y > 1
-        || vec.z < -1 || vec.z > 1)
-        ft_error(scene, "Error: Invalid vector range!");
-    if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
-        ft_error(scene, "Error: Vector cannot be (0,0,0)!");
+	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1
+		|| vec.z > 1)
+		ft_error(scene, "Error: Invalid vector range!");
+	if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
+		ft_error(scene, "Error: Vector cannot be (0,0,0)!");
 }
 
 void	parse_camera(char **tokens, t_scene *scene)
@@ -30,7 +29,7 @@ void	parse_camera(char **tokens, t_scene *scene)
 		ft_error(scene, "Error: Invalid syntax!");
 	scene->camera.pos = parse_vec3(tokens[1], scene);
 	scene->camera.dir = parse_vec3(tokens[2], scene);
-	check_range(scene->camera.dir,scene);
+	check_range(scene->camera.dir, scene);
 	scene->camera.dir = vec_norm(scene->camera.dir);
 	if (!is_valid_num(tokens[3]))
 		ft_error(scene, "Error: Invalid FOV!");
@@ -102,7 +101,7 @@ void	parse_plane(char **tokens, t_scene *scene)
 		ft_error(scene, "Error: Malloc failed!");
 	plane->color = parse_color(tokens[3], scene);
 	plane->normal = parse_vec3(tokens[2], scene);
-	check_range(plane->normal,scene);
+	check_range(plane->normal, scene);
 	plane->normal = vec_norm(plane->normal);
 	plane->point = parse_vec3(tokens[1], scene);
 	object = ft_malloc(scene->gc, sizeof(t_object));
@@ -126,7 +125,7 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 		ft_error(scene, "Error: Malloc failed!");
 	cy->pos = parse_vec3(tokens[1], scene);
 	cy->axis = parse_vec3(tokens[2], scene);
-	check_range(cy->axis,scene);
+	check_range(cy->axis, scene);
 	cy->axis = vec_norm(cy->axis);
 	if (!is_valid_num(tokens[3]) || !is_valid_num(tokens[4]))
 		ft_error(scene, "Error: Invalid cylinder dimensions!");

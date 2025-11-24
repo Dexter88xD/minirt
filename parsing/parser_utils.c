@@ -6,7 +6,7 @@
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/11/04 17:21:50 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/24 23:03:41 by mbouyi           ###   ########.fr       */
+/*   Updated: 2025/11/24 23:19:47 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,6 @@ int	parse_scene(char *file, t_scene *scene)
 	int		fd;
 	char	*line;
 
-	// Why do we need to check here?!
-	// if (!(check_rt(file)))
-	// 	ft_error(scene, "Error: Invalid file");
 	fd = open(file, O_RDONLY);
 	if (fd == -1)
 		ft_error(scene, "Error: Cannot open file");
@@ -46,18 +43,15 @@ void	parse_line(char *line, t_scene *scene)
 
 	trim = ft_strtrim_gc(scene, line, " \t\n\r");
 	free(line);
-	if(!trim || !trim[0])
+	if (!trim || !trim[0])
 		return ;
 	tokens = ft_split_gc(scene, trim, ' ');
 	if (!tokens || !tokens[0])
 		ft_error(scene, "Error: Empty line");
-	if (!(ft_strcmp(tokens[0], "A") == 0
-			|| ft_strcmp(tokens[0], "C") == 0
-			|| ft_strcmp(tokens[0], "L") == 0
-			|| ft_strcmp(tokens[0], "sp") == 0
-			|| ft_strcmp(tokens[0], "pl") == 0
-			|| ft_strcmp(tokens[0], "cy") == 0
-		))
+	if (!(ft_strcmp(tokens[0], "A") == 0 || ft_strcmp(tokens[0], "C") == 0
+			|| ft_strcmp(tokens[0], "L") == 0 || ft_strcmp(tokens[0], "sp") == 0
+			|| ft_strcmp(tokens[0], "pl") == 0 || ft_strcmp(tokens[0],
+				"cy") == 0))
 		ft_error(scene, "Error: Invalid identifier");
 	handle_id(tokens, scene);
 }

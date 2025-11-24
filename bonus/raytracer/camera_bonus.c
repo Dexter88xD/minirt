@@ -12,7 +12,7 @@
 
 #include "minirt_bonus.h"
 
-static void check_plane_orientation(t_scene *scene)
+static void	check_plane_orientation(t_scene *scene)
 {
 	t_object	*temp;
 	t_plane		*plane;
@@ -24,7 +24,7 @@ static void check_plane_orientation(t_scene *scene)
 		if (temp->type == PLANE)
 		{
 			plane = (t_plane *)temp->data;
-			po = vec_norm(vec_sub(scene->camera.pos,plane->point));
+			po = vec_norm(vec_sub(scene->camera.pos, plane->point));
 			if (vec_dot(po, plane->normal) < 0)
 				plane->normal = vec_negate(plane->normal);
 		}
