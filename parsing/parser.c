@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/19 21:22:39 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/25 12:13:41 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,13 +113,10 @@ void	parse_plane(char **tokens, t_scene *scene)
 	scene->objects = object;
 }
 
-void	parse_cylinder(char **tokens, t_scene *scene)
+t_cylinder	*init_cylinder(char **tokens, t_scene *scene)
 {
 	t_cylinder	*cy;
-	t_object	*obj;
 
-	if (ft_num_tokens(tokens) != 6)
-		ft_error(scene, "Error: Invalid syntax!");
 	cy = ft_malloc(scene->gc, sizeof(t_cylinder));
 	if (!cy)
 		ft_error(scene, "Error: Malloc failed!");
@@ -134,6 +131,17 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 	if (cy->radius <= 0 || cy->height <= 0)
 		ft_error(scene, "Error: Cylinder dimensions must be positive!");
 	cy->color = parse_color(tokens[5], scene);
+	return (cy);
+}
+
+void	parse_cylinder(char **tokens, t_scene *scene)
+{
+	t_cylinder	*cy;
+	t_object	*obj;
+
+	if (ft_num_tokens(tokens) != 6)
+		ft_error(scene, "Error: Invalid syntax!");
+	cy = init_cylinder(tokens, scene);
 	obj = ft_malloc(scene->gc, sizeof(t_object));
 	if (!obj)
 		ft_error(scene, "Error: Malloc failed!");

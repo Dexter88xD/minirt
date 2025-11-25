@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser_bonus.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: sohamdan <sohamdan@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 15:16:39 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/19 21:27:50 by sohamdan         ###   ########.fr       */
+/*   Updated: 2025/11/25 12:10:49 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,16 +92,6 @@ t_cylinder	*init_cylinder(char **tokens, t_scene *scene)
 	if (cy->radius <= 0 || cy->height <= 0)
 		ft_error(scene, "Error: Cylinder dimensions must be positive!");
 	cy->color = parse_color(tokens[5], scene);
-	if (ft_num_tokens(tokens) > 6)
-	{
-		if (!parse_specular(tokens[6], tokens[7], &cy->k_s, &cy->shininess))
-			ft_error(scene, "Error: Invalid specular parameters!");
-	}
-	else
-	{
-		cy->k_s = 0;
-		cy->shininess = 0;
-	}
 	return (cy);
 }
 
@@ -113,6 +103,16 @@ void	parse_cylinder(char **tokens, t_scene *scene)
 	if (ft_num_tokens(tokens) != 6 && ft_num_tokens(tokens) != 8)
 		ft_error(scene, "Error: Invalid syntax!");
 	cy = init_cylinder(tokens, scene);
+	if (ft_num_tokens(tokens) > 6)
+	{
+		if (!parse_specular(tokens[6], tokens[7], &cy->k_s, &cy->shininess))
+			ft_error(scene, "Error: Invalid specular parameters!");
+	}
+	else
+	{
+		cy->k_s = 0;
+		cy->shininess = 0;
+	}
 	obj = ft_malloc(scene->gc, sizeof(t_object));
 	if (!obj)
 		ft_error(scene, "Error: Malloc failed!");
