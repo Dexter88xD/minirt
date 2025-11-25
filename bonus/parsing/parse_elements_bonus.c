@@ -1,24 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_light_bonus.c                                :+:      :+:    :+:   */
+/*   parse_elements.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/09 19:26:13 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/24 23:26:56 by mbouyi           ###   ########.fr       */
+/*   Created: 2025/11/07 15:11:38 by mbouyi            #+#    #+#             */
+/*   Updated: 2025/11/25 14:10:45 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-void	check_range(t_vec3 vec, t_scene *scene)
+void	parse_ambient(char **tokens, t_scene *scene)
 {
-	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1
-		|| vec.z > 1)
-		ft_error(scene, "Error: Invalid vector range!");
-	if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
-		ft_error(scene, "Error: Vector cannot be (0,0,0)!");
+	if (scene->ambient.ratio != 0)
+		ft_error(scene, "Error: Duplicate ambient!");
+	if (ft_num_tokens(tokens) != 3)
+		ft_error(scene, "Error: Invalid syntax");
+	if (!is_valid_num(tokens[1]))
+		ft_error(scene, "Error: Invalid ambient ratio!");
+	scene->ambient.ratio = ft_atof(tokens[1]);
+	if (scene->ambient.ratio < 0.0 || scene->ambient.ratio > 1.0)
+		ft_error(scene, "Error: Invalid ambient ratio!");
+	scene->ambient.color = parse_color(tokens[2], scene);
 }
 
 void	parse_camera(char **tokens, t_scene *scene)
@@ -37,21 +42,6 @@ void	parse_camera(char **tokens, t_scene *scene)
 	if (scene->camera.fov < 0 || scene->camera.fov > 180)
 		ft_error(scene, "Error: Invalid FOV range!");
 }
-
-// void	add_light(t_scene *scene, t_light *light)
-// {
-// 	t_light	*curr;
-
-// 	if (!scene->lights)
-// 		scene->lights = light;
-// 	else
-// 	{
-// 		curr = scene->lights;
-// 		while (curr->next)
-// 			curr = curr->next;
-// 		curr->next = light;
-// 	}
-// }
 
 void	parse_light(char **tokens, t_scene *scene)
 {
@@ -82,53 +72,31 @@ void	parse_light(char **tokens, t_scene *scene)
 	}
 }
 
-bool	parse_specular(char *k_s_token, char *n_token, double *k_s, double *n)
+t_color	parse_color(char *str, t_scene *scene)
 {
-	*k_s = 0.0;
-	*n = 0.0;
-	if ((k_s_token && !n_token) || (!k_s_token && n_token))
-		return (false);
-	if (k_s_token)
-	{
-		if (!is_valid_num(k_s_token))
-			return (false);
-		*k_s = ft_atof(k_s_token);
-		if (*k_s < 0.0 || *k_s > 1.0)
-			return (false);
-	}
-	if (n_token)
-	{
-		if (!is_valid_num(n_token))
-			return (false);
-		*n = ft_atof(n_token);
-		if (*n < 1.0 || *n > 256.0)
-			return (false);
-	}
-	return (true);
+	char	**s;
+	t_color	color;
+
+	s = ft_split_gc(scene, str, ',');
+	validate_color(s, &color, scene);
+	color.r = color.r / 255.0;
+	color.g = color.g / 255.0;
+	color.b = color.b / 255.0;
+	return (color);
 }
 
-t_plane	*init_plane(char **tokens, t_scene *scene)
+t_vec3	parse_vec3(char *str, t_scene *scene)
 {
-	t_plane	*plane;
+	char	**s;
+	t_vec3	vec;
 
-	plane = ft_malloc(scene->gc, sizeof(t_plane));
-	if (!plane)
-		ft_error(scene, "Error: Malloc failed!");
-	plane->color = parse_color(tokens[3], scene);
-	plane->normal = parse_vec3(tokens[2], scene);
-	check_range(plane->normal, scene);
-	plane->normal = vec_norm(plane->normal);
-	plane->point = parse_vec3(tokens[1], scene);
-	if (ft_num_tokens(tokens) == 6)
-	{
-		if (!parse_specular(tokens[4], tokens[5], &plane->k_s,
-				&plane->shininess))
-			ft_error(scene, "Error: Invalid specular parameters!");
-	}
-	else
-	{
-		plane->k_s = 0;
-		plane->shininess = 0;
-	}
-	return (plane);
+	s = ft_split_gc(scene, str, ',');
+	if (!s || ft_num_tokens(s) != 3)
+		ft_error(scene, "Error: Invalid vector format!");
+	if (!is_valid_num(s[0]) || !is_valid_num(s[1]) || !is_valid_num(s[2]))
+		ft_error(scene, "Error: Invalid number in vector!");
+	vec.x = ft_atof(s[0]);
+	vec.y = ft_atof(s[1]);
+	vec.z = ft_atof(s[2]);
+	return (vec);
 }

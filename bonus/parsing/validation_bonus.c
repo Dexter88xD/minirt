@@ -1,64 +1,61 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   helper_bonus.c                                     :+:      :+:    :+:   */
+/*   validation_bonus.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/11/07 15:10:35 by mbouyi            #+#    #+#             */
-/*   Updated: 2025/11/18 12:46:53 by mbouyi           ###   ########.fr       */
+/*   Created: 2025/11/07 15:09:34 by mbouyi            #+#    #+#             */
+/*   Updated: 2025/11/25 14:42:11 by mbouyi           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minirt_bonus.h"
 
-int	check_rt(char *str)
-{
-	char	*extension;
-
-	extension = ft_strrchr(str, '.');
-	if (!extension)
-		return (0);
-	if (extension == str)
-		return (0);
-	else if (*(extension - 1) == '/')
-		return (0);
-	else if (!ft_strcmp(extension, ".rt"))
-		return (1);
-	return (0);
-}
-
-void	process_line(char *line)
+int	is_valid_num(char *str)
 {
 	int	i;
+	int	has_dig;
+	int	has_dot;
 
 	i = 0;
-	while (line[i])
+	has_dig = 0;
+	has_dot = 0;
+	if (str[i] == '-' || str[i] == '+')
+		i++;
+	while (str[i])
 	{
-		if (line[i] == '\t')
-			line[i] = ' ';
+		if (str[i] == '.')
+		{
+			if (has_dot)
+				return (0);
+			has_dot = 1;
+			i++;
+			continue ;
+		}
+		if (!ft_isdigit(str[i]))
+			return (0);
+		has_dig = 1;
 		i++;
 	}
-	i = 0;
-	while (line[i] && line[i] != '\n')
-		i++;
-	line[i] = '\0';
+	return (has_dig);
 }
 
-void	handle_id(char **tokens, t_scene *scene)
+void	ft_error(t_scene *sc, char *msg)
 {
-	if (ft_strcmp(tokens[0], "A") == 0)
-		parse_ambient(tokens, scene);
-	else if (ft_strcmp(tokens[0], "C") == 0)
-		parse_camera(tokens, scene);
-	else if (ft_strcmp(tokens[0], "L") == 0)
-		parse_light(tokens, scene);
-	else if (ft_strcmp(tokens[0], "sp") == 0)
-		parse_sphere(tokens, scene);
-	else if (ft_strcmp(tokens[0], "pl") == 0)
-		parse_plane(tokens, scene);
-	else if (ft_strcmp(tokens[0], "cy") == 0)
-		parse_cylinder(tokens, scene);
+	ft_printf("%s\n", msg);
+	if (sc && sc->gc)
+		ft_free_all(sc->gc);
+	exit(1);
+}
+
+void	check_range(t_vec3 vec, t_scene *scene)
+{
+	if (vec.x < -1 || vec.x > 1 || vec.y < -1 || vec.y > 1 || vec.z < -1
+		|| vec.z > 1)
+		ft_error(scene, "Error: Invalid vector range!");
+	if (fabs(vec.x) < 1e-6 && fabs(vec.y) < 1e-6 && fabs(vec.z) < 1e-6)
+		ft_error(scene, "Error: Vector cannot be (0,0,0)!");
 }
 
 int	ft_num_tokens(char **token)

@@ -6,7 +6,7 @@
 #    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/24 23:00:32 by mbouyi           ###   ########.fr        #
+#    Updated: 2025/11/25 14:47:42 by mbouyi           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -77,7 +77,7 @@ INCLUDES_SRCS	= minirt.h
 
 MATH_SRCS		= vec_ops1.c vec_ops2.c color_ops.c
 
-PARSING_SRCS	= parser.c error.c helper.c parser_utils.c
+PARSING_SRCS	= parser.c parse_elements.c parse_objects.c validation.c
 
 RAYTRACER_SRCS	= camera.c rays.c intersections.c intersect_sphere.c \
 				  intersect_cylinder.c intersect_plane.c render.c lighting.c
@@ -109,8 +109,8 @@ INCLUDES_SRCS_BONUS		= minirt_bonus.h
 
 MATH_SRCS_BONUS			= vec_ops1_bonus.c vec_ops2_bonus.c color_ops_bonus.c
 
-PARSING_SRCS_BONUS		= parser_bonus.c error_bonus.c helper_bonus.c \
-						  parser_utils_bonus.c parse_light_bonus.c
+PARSING_SRCS_BONUS		= parser_bonus.c validation_bonus.c init_objects_bonus.c \
+						  parse_elements_bonus.c parse_objects_bonus.c
 
 RAYTRACER_SRCS_BONUS	= camera_bonus.c rays_bonus.c intersections_bonus.c \
 						  intersect_sphere_bonus.c intersect_cylinder_bonus.c \
