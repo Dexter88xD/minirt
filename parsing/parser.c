@@ -58,7 +58,7 @@ void	parse_line(char *line, t_scene *scene)
 	char	**tokens;
 	char	*trim;
 
-	trim = ft_strtrim_gc(scene, line, " \t\n\r");
+	trim = ft_strtrim_gc(scene, line, " \t\n");
 	free(line);
 	if (!trim || !trim[0])
 		return ;
