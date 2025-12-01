@@ -1,15 +1,3 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: mbouyi <mbouyi@student.1337.ma>            +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2025/11/01 14:02:21 by sohamdan          #+#    #+#              #
-#    Updated: 2025/11/25 14:47:42 by mbouyi           ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 # This is the brain of the whole operation.
 # Let's get this ship going!
 
@@ -42,7 +30,6 @@ CFLAGS      = -Wall -Wextra -Werror -g -I $(MINILIB) -I $(LIBFT)
 CFLAGS_MAIN = $(CFLAGS) -I $(INCLUDES_DIR)
 
 LIB_FLAGS	= -L$(MINILIB) -lmlx_Linux -lXext -lX11 -L$(LIBFT) -lft -lm
-# LIB_FLAGS	= -L$(MINILIB) -lmlx -framework OpenGL -framework AppKit -L$(LIBFT) -lft -lm
 
 RM			= rm -rf
 
@@ -53,7 +40,6 @@ RM			= rm -rf
 LIBFT			= ./libft
 
 MINILIB			= /usr/include/minilibx-linux/
-# MINILIB		= ./minilibx_opengl_20191021
 
 MATH_DIR		= math
 
@@ -71,7 +57,7 @@ OBJ_DIR			= obj
 # FILE LISTS
 # ──────────────────────────────────────────────────────────────────────────────
 
-NAME			= minirt
+NAME			= miniRT
 
 INCLUDES_SRCS	= minirt.h
 
@@ -103,7 +89,7 @@ CFLAGS_BONUS			= $(CFLAGS) -I $(BONUS_DIR)/$(INCLUDES_DIR)
 
 BONUS_DIR				= bonus
 
-NAME_BONUS				= minirt_bonus
+NAME_BONUS				= miniRT_bonus
 
 INCLUDES_SRCS_BONUS		= minirt_bonus.h
 
